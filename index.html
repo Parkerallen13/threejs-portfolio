@@ -28,8 +28,7 @@
     <header class="topbar">
       <nav class="floating-nav" aria-label="Main" data-nav>
         <a class="floating-nav__brand" href="./">Parker Allen</a>
-        <a href="#ux" data-spy="ux">UX</a>
-        <a href="#typography" data-spy="typography">Typography</a>
+        <a href="#work" data-spy="work">Work</a>
         <a href="#experience" data-spy="experience">Marketing</a>
         <a href="#artwork" data-spy="artwork">Drawings</a>
         <a href="about.html">About</a>
@@ -64,45 +63,12 @@
         <a class="atlas__link" data-href="atlas.href" target="_blank" rel="noopener noreferrer"><span data-text="atlas.linkLabel"></span> <span aria-hidden="true">↗</span></a>
       </aside>
 
-      <section class="focus" aria-labelledby="focus-title">
+      <section id="work" class="work" aria-labelledby="work-title">
         <div class="section-heading reveal">
-          <p class="eyebrow" data-text="focus.eyebrow"></p>
-          <h2 id="focus-title" data-text="focus.title"></h2>
+          <p class="eyebrow" data-text="work.eyebrow"></p>
+          <h2 id="work-title" data-text="work.title"></h2>
         </div>
-        <ol class="focus__list" data-focus-cards></ol>
-      </section>
-
-      <section id="tools" class="tools" aria-labelledby="tools-title">
-        <div class="section-heading reveal">
-          <p class="eyebrow" data-text="tools.eyebrow"></p>
-          <h2 id="tools-title" data-text="tools.title"></h2>
-        </div>
-        <div class="tools__groups" data-tool-groups></div>
-      </section>
-
-      <section id="ai" class="ai" aria-labelledby="ai-title">
-        <div class="ai__intro reveal reveal--left">
-          <p class="eyebrow" data-text="ai.eyebrow"></p>
-          <h2 id="ai-title" data-text="ai.title"></h2>
-          <p class="ai__lede" data-text="ai.intro"></p>
-        </div>
-        <ol class="ai__list" data-ai-items></ol>
-      </section>
-
-      <section id="ux" class="work" aria-labelledby="ux-title">
-        <div class="section-heading reveal">
-          <p class="eyebrow" data-text="ux.eyebrow"></p>
-          <h2 id="ux-title" data-text="ux.title"></h2>
-        </div>
-        <div id="projects" class="projects" tabindex="-1" data-projects="ux"></div>
-      </section>
-
-      <section id="typography" class="work" aria-labelledby="typography-title">
-        <div class="section-heading reveal">
-          <p class="eyebrow" data-text="typography.eyebrow"></p>
-          <h2 id="typography-title" data-text="typography.title"></h2>
-        </div>
-        <div class="projects" data-projects="typography"></div>
+        <div id="projects" class="projects" tabindex="-1" data-projects></div>
       </section>
 
       <section id="experience" class="experience" aria-labelledby="experience-title">
@@ -121,7 +87,7 @@
           </a>
         </div>
         <div class="artwork__carousel">
-          <div class="artwork__track" data-artwork-track aria-label="Scrollable artwork"></div>
+          <div class="artwork__track" data-artwork-track data-gallery aria-label="Scrollable artwork"></div>
           <div class="artwork__empty" data-artwork-empty>
             <p class="eyebrow">The sketchbook keeps going</p>
             <p>Add drawing images to <code>src/assets/drawings</code> to feature them here, or visit Instagram to see the collection.</p>

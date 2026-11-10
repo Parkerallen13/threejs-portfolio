@@ -2,6 +2,7 @@ import './project.css'
 import { PROJECTS, PROJECT_ORDER, projectUrl } from './projects.js'
 import { initThemeToggle } from './theme.js'
 import { initAura } from './motion.js'
+import { initLightbox } from './lightbox.js'
 import { initAnalytics } from './analytics.js'
 
 const slug = document.body.dataset.project
@@ -276,6 +277,7 @@ document.querySelector('#app').innerHTML = `
 
 initThemeToggle(document.querySelector('[data-mode-toggle]'))
 initAura()
+initLightbox()
 initAnalytics()
 if (import.meta.env.DEV) import('./edit.js').then(({ initEditMode }) => initEditMode())
 

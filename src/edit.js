@@ -324,7 +324,14 @@ function start() {
 }
 
 export async function initEditMode() {
-  // Nothing shows on the site until you've logged in on the admin page (/admin/)
+  // A small "Admin" link sits at the bottom of every page on the dev server (the live site never
+  // has it): in the footer when the page has one, otherwise after the content
+  const footer = document.querySelector('.footer')
+  const adminLink = `<a class="admin-link" href="/admin/" title="Only on your computer: the live site has no admin">Admin</a>`
+  if (footer) footer.insertAdjacentHTML('beforeend', adminLink)
+  else document.body.insertAdjacentHTML('beforeend', `<p class="admin-link__row">${adminLink}</p>`)
+
+  // Nothing else shows until you've logged in on the admin page (/admin/)
   const { loggedIn } = await api('session').catch(() => ({ loggedIn: false }))
   if (!loggedIn) {
     sessionStorage.removeItem(KEY)

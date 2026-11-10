@@ -3,7 +3,8 @@ import site from './data/site.json'
 import { PROJECTS, PROJECT_ORDER, projectUrl } from './projects.js'
 import { assetUrl } from './assets.js'
 import { initThemeToggle } from './theme.js'
-import { initAura, initBackdrop, initReveal } from './motion.js'
+import { initAura, initBackdrop, initReveal, initTug } from './motion.js'
+import { initLightbox } from './lightbox.js'
 import { initAnalytics } from './analytics.js'
 
 // Image folders become galleries, ordered by filename; "01-fall-rush.jpg" is titled "Fall rush".
@@ -51,32 +52,9 @@ document.querySelectorAll('[data-list]').forEach((list) => {
 document.querySelector('[data-badge-fields]').innerHTML = site.intro.badge.fields.map((field, i) => `
   <div><dt${edit(`intro.badge.fields.${i}.label`)}>${field.label}</dt><dd${edit(`intro.badge.fields.${i}.value`)}>${field.value}</dd></div>`).join('')
 
-document.querySelector('[data-focus-cards]').innerHTML = site.focus.cards.map((card, i) => `
-  <li class="focus-card reveal" style="--reveal-delay: ${i * 90}ms">
-    <span class="focus-card__index" aria-hidden="true">${pad(i + 1)}</span>
-    <h3${edit(`focus.cards.${i}.title`)}>${card.title}</h3>
-    <p${edit(`focus.cards.${i}.body`)}>${card.body}</p>
-    <p class="focus-card__seen"${edit(`focus.cards.${i}.seen`)}>${card.seen}</p>
-  </li>`).join('')
-
-document.querySelector('[data-tool-groups]').innerHTML = site.tools.groups.map((group, i) => `
-  <div class="tools__group reveal" style="--reveal-delay: ${i * 90}ms">
-    <h3${edit(`tools.groups.${i}.name`)}>${group.name}</h3>
-    <ul class="tool-list"${editList(`tools.groups.${i}.items`)}>${group.items.map((item) => `<li>${item}</li>`).join('')}</ul>
-  </div>`).join('')
-
-document.querySelector('[data-ai-items]').innerHTML = site.ai.items.map((item, i) => `
-  <li class="ai__item reveal" style="--reveal-delay: ${i * 80}ms">
-    <span class="ai__index" aria-hidden="true">${pad(i + 1)}</span>
-    <div>
-      <h3${edit(`ai.items.${i}.title`)}>${item.title}</h3>
-      <p${edit(`ai.items.${i}.body`)}>${item.body}</p>
-    </div>
-  </li>`).join('')
-
 // ---------- Projects ----------
 
-// Each work section lists its category's projects, in the admin's order
+// One grid of every project: UX first, then typography, each in the admin's order
 const projectCard = (id, index) => {
   const project = PROJECTS[id]
   const cover = project.image
@@ -86,7 +64,7 @@ const projectCard = (id, index) => {
       : `<span class="project-card__number" aria-hidden="true">${pad(index + 1)}</span>`
 
   return `
-    <article class="project-card reveal reveal--${index % 2 ? 'right' : 'left'}">
+    <article class="project-card reveal" style="--reveal-delay: ${(index % 3) * 80}ms">
       <a class="project-card__link" href="${projectUrl(id)}" aria-label="View ${project.title}">
         <div class="project-card__cover project-card__cover--${project.tone}">
           ${cover}
@@ -98,18 +76,16 @@ const projectCard = (id, index) => {
           <p class="eyebrow"${edit(`projects.${id}.kicker`, 'projects')}>${project.kicker}</p>
           <h3>${project.title}</h3>
           <p class="project-card__tagline"${edit(`projects.${id}.tagline`, 'projects')}>${project.tagline}</p>
-          <span class="project-card__action">View project <span aria-hidden="true">→</span></span>
         </div>
       </a>
     </article>`
 }
 
-document.querySelectorAll('[data-projects]').forEach((list) => {
-  list.innerHTML = PROJECT_ORDER
-    .filter((id) => (PROJECTS[id].category ?? 'ux') === list.dataset.projects)
-    .map(projectCard)
-    .join('')
-})
+const category = (id) => PROJECTS[id].category ?? 'ux'
+document.querySelector('[data-projects]').innerHTML = [
+  ...PROJECT_ORDER.filter((id) => category(id) === 'ux'),
+  ...PROJECT_ORDER.filter((id) => category(id) !== 'ux'),
+].map(projectCard).join('')
 
 // ---------- Experience ----------
 
@@ -134,7 +110,7 @@ document.querySelector('[data-orgs]').innerHTML = site.experience.orgs.map((org,
       </header>
       <p class="experience-card__made"${edit(`${at}.made`)}>${org.made}</p>
       <ul class="tool-list" aria-label="Tools"${editList(`${at}.tools`)}>${org.tools.map((tool) => `<li>${tool}</li>`).join('')}</ul>
-      <ul class="posts" aria-label="${org.name} designs">${postItems(org.posts)}</ul>
+      <ul class="posts" data-gallery aria-label="${org.name} designs">${postItems(org.posts)}</ul>
       ${org.crossLink ? `<a class="cross-link" href="${projectUrl(org.crossLink.project)}"><span${edit(`${at}.crossLink.label`)}>${org.crossLink.label}</span> <span aria-hidden="true">→</span></a>` : ''}
     </article>`
 }).join('')
@@ -178,16 +154,9 @@ const spy = () => {
   }
   spyLinks.forEach((link) => link.setAttribute('aria-current', String(link === current)))
 }
-addEventListener('scroll', spy, { passive: true })
+let spyFrame = 0
+addEventListener('scroll', () => { spyFrame ||= requestAnimationFrame(() => { spyFrame = 0; spy() }) }, { passive: true })
 spy()
-
-// The admin only exists on the local dev server, so its link does too
-if (DEV) {
-  document.querySelector('[data-nav]').insertAdjacentHTML('beforeend', `
-    <a class="floating-nav__admin" href="/admin/" aria-label="Admin: edit the site" title="Admin: edit the site">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.3 8.7a2.1 2.1 0 0 0-3-3L5 17v3Zm10.5-12.5 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>`)
-}
 
 // ---------- Footer ----------
 
@@ -207,5 +176,8 @@ initThemeToggle(document.querySelector('[data-mode-toggle]'))
 initBackdrop(document.querySelector('[data-backdrop]'), cutouts, site.backdrop)
 initReveal()
 initAura()
+initLightbox()
+// Edit mode swaps the portrait by clicking it, so the badge only tugs when edit mode is off
+if (!(DEV && sessionStorage.getItem('portfolio-edit-mode') === '1')) initTug(document.querySelector('.portrait'))
 initAnalytics()
 if (DEV) import('./edit.js').then(({ initEditMode }) => initEditMode())

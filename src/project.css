@@ -23,7 +23,7 @@
   --script: var(--font-accent);
   --body: var(--font-body);
   --mono: var(--font-mono);
-  --halftone: radial-gradient(color-mix(in srgb, var(--fg) 8%, transparent) 1px, transparent 1.2px) 0 0 / 5px 5px;
+  --halftone: radial-gradient(color-mix(in srgb, var(--fg) 4.5%, transparent) 1px, transparent 1.2px) 0 0 / 5px 5px;
 }
 
 [data-mode='light'] {

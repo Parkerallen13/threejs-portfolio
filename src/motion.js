@@ -34,19 +34,28 @@ export function initBackdrop(layer, drawings, spots = []) {
     backdrop.place()
   }
 
-  let frame = 0
+  // Position and size change only when the layout does (render, arranging); scrolling moves the
+  // drawings with transforms alone, so it never triggers layout
   backdrop.place = () => {
-    frame = 0
-    const y = reduceMotion.matches || backdrop.arranging ? 0 : scrollY
     backdrop.pieces.forEach((piece, i) => {
       const spot = backdrop.spots[i]
       piece.style.top = `${spot.top}%`
       piece.style.left = `${spot.left}vw`
       piece.style.setProperty('--size', spot.size)
+    })
+    drift()
+  }
+
+  let frame = 0
+  const drift = () => {
+    frame = 0
+    const y = reduceMotion.matches || backdrop.arranging ? 0 : scrollY
+    backdrop.pieces.forEach((piece, i) => {
+      const spot = backdrop.spots[i]
       piece.style.transform = `translate3d(0, ${(y * spot.speed).toFixed(1)}px, 0) rotate(${(spot.turn + (backdrop.arranging ? 0 : y * 0.004 * spot.turn)).toFixed(2)}deg)`
     })
   }
-  addEventListener('scroll', () => { frame ||= requestAnimationFrame(backdrop.place) }, { passive: true })
+  addEventListener('scroll', () => { frame ||= requestAnimationFrame(drift) }, { passive: true })
   backdrop.render()
 }
 
@@ -75,8 +84,10 @@ export function initReveal(root = document) {
 }
 
 // A soft light-red glow that sits right under the cursor (mouse and trackpad only). A chain of
-// blurred blobs follows it like slime: the head stretches along the direction you move, the tail
+// soft blobs follows it like slime: the head stretches along the direction you move, the tail
 // eases after it, and everything settles back into one calm glow when the pointer rests.
+// The blobs are painted once (soft gradients, not blur filters) and only ever moved, so the
+// glow costs almost nothing per frame and nothing at all while the pointer rests.
 export function initAura() {
   if (reduceMotion.matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return
   const aura = document.createElement('div')
@@ -85,13 +96,12 @@ export function initAura() {
   document.body.prepend(aura)
 
   const target = { x: innerWidth / 2, y: innerHeight / 3 }
-  const SIZES = [230, 205, 180, 155, 130, 110]
+  const SIZES = [300, 250, 200]
   const blobs = SIZES.map((size, i) => {
     const el = document.createElement('span')
     el.className = 'aura__blob'
     el.style.setProperty('--blob-size', `${size}px`)
-    el.style.setProperty('--blob-delay', `${-i * 1.7}s`)
-    el.style.opacity = String(1 - i * 0.12)
+    el.style.opacity = String(1 - i * 0.2)
     aura.append(el)
     return { el, x: target.x, y: target.y }
   })
@@ -113,8 +123,8 @@ export function initAura() {
     blobs.forEach((blob, i) => {
       if (i > 0) {
         const lead = blobs[i - 1]
-        blob.x += (lead.x - blob.x) * 0.34
-        blob.y += (lead.y - blob.y) * 0.34
+        blob.x += (lead.x - blob.x) * 0.24
+        blob.y += (lead.y - blob.y) * 0.24
         if (Math.abs(lead.x - blob.x) + Math.abs(lead.y - blob.y) > 0.3) moving = true
       }
       const s = 1 + (stretch - 1) * (1 - i / blobs.length)
@@ -130,4 +140,58 @@ export function initAura() {
   }, { passive: true })
   document.addEventListener('pointerleave', () => aura.classList.remove('is-on'))
   tick()
+}
+
+// Grab the ID badge and tug it like a badge on a lanyard; it swings back when you let go. A
+// drag never counts as a click, so the badge's link only follows a real click. Mouse and pen
+// only, so touch screens keep scrolling normally.
+export function initTug(card) {
+  if (!card || reduceMotion.matches) return
+  card.classList.add('tug')
+  card.draggable = false
+  card.querySelectorAll('img').forEach((img) => { img.draggable = false })
+  let start = null
+  let moved = false
+  let frame = 0
+  let offset = { x: 0, y: 0 }
+
+  const draw = () => {
+    frame = 0
+    // Resistance grows with distance, as if the lanyard is pulling back
+    const pull = (d, max) => max * Math.tanh(d / (max * 1.6))
+    const x = pull(offset.x, 140)
+    const y = pull(offset.y, 90)
+    card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(1.6 - x * 0.09).toFixed(2)}deg)`
+  }
+
+  card.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || event.pointerType === 'touch') return
+    if (document.documentElement.classList.contains('is-editing')) return
+    start = { x: event.clientX, y: event.clientY }
+    moved = false
+    card.setPointerCapture(event.pointerId)
+  })
+  card.addEventListener('pointermove', (event) => {
+    if (!start) return
+    offset = { x: event.clientX - start.x, y: event.clientY - start.y }
+    if (!moved && Math.hypot(offset.x, offset.y) > 5) {
+      moved = true
+      card.classList.add('is-tugging')
+    }
+    if (moved) frame ||= requestAnimationFrame(draw)
+  })
+  const release = () => {
+    if (!start) return
+    start = null
+    cancelAnimationFrame(frame)
+    frame = 0
+    card.classList.remove('is-tugging')
+    card.style.transform = ''
+    // The click that follows a tug fires in this same task; after it, clicks count again
+    if (moved) setTimeout(() => { moved = false })
+  }
+  card.addEventListener('pointerup', release)
+  card.addEventListener('pointercancel', release)
+  // After a tug, swallow the click that the browser fires on release
+  card.addEventListener('click', (event) => { if (moved) event.preventDefault() })
 }

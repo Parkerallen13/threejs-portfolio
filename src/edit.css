@@ -22,6 +22,26 @@
 .edit-bar span { padding: 0 6px; }
 .edit-bar a { font-weight: 700; }
 
+/* The quiet way into the admin page, at the bottom of every page */
+.admin-link {
+  color: var(--muted, #8a8070);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.admin-link:hover,
+.admin-link:focus-visible { color: var(--fg, inherit); }
+
+.footer .admin-link { grid-column: 1 / -1; justify-self: start; }
+
+.admin-link__row {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 clamp(20px, 5vw, 64px) 24px;
+}
+
 .edit-bar button {
   padding: 8px 14px;
   border: 0;

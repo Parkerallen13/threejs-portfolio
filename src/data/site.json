@@ -3,11 +3,11 @@
     "eyebrow": "Creative Technology &amp; Design · ATLAS Institute",
     "name": "Parker Allen",
     "role": "I research, iterate on, and build visually pleasing apps that people enjoy using.",
-    "copy": "I'm a Creative Technology and Design student graduating in May 2027. I'm a detail-oriented, empathy-focused designer who pays attention to what's not working and provides thoughtful solutions. I mostly specialize in UI/UX design, UX research, graphic design, social media marketing, and front-end development.",
+    "copy": "I'm a Creative Technology and Design student earning a certificate in User Experience Design, graduating in May 2027. I'm a detail-oriented, empathy-focused designer who pays attention to what's not working and provides thoughtful solutions. I mostly specialize in UI/UX design, UX research, graphic design, social media marketing, and front-end development.",
     "cta": "See the projects",
     "portrait": {
-      "src": "assets/about/parker-portrait.webp",
-      "alt": "Parker Allen smiling outdoors in a denim jacket, in front of green and yellow leaves"
+      "src": "assets/about/parker-portrait.jpg",
+      "alt": "Parker Allen leaning in the doorway of a green glass conservatory, in a black top and white skirt"
     },
     "badge": {
       "title": "Designer ID",
@@ -29,143 +29,9 @@
     },
     "ethics": "As a Learning Assistant for ATLAS’s Meaning of Information Technology course, I care about the ethics of technology and the media habits we build around it."
   },
-  "focus": {
-    "eyebrow": "What I focus on",
-    "title": "Listen, prototype, build.",
-    "cards": [
-      {
-        "title": "Brand identity",
-        "body": "Logos, visual identities, and style guides that carry one look across web, social, print, and merch.",
-        "seen": "Seen in <a href=\"#\" data-project=\"ouro\">Ouro Room</a>, <a href=\"#\" data-project=\"brewing\">Bad Decisions Brewing</a>, <a href=\"#experience\">Hyperloop</a>"
-      },
-      {
-        "title": "Graphic design",
-        "body": "Posters, social posts, newsletters, merch, and packaging, designed for screen and print.",
-        "seen": "Seen in <a href=\"#experience\">Marketing</a>, <a href=\"#\" data-project=\"brewing\">Bad Decisions Brewing</a>"
-      },
-      {
-        "title": "UX research",
-        "body": "Interview guides, affinity mapping, heuristic reviews, and accessibility audits that turn what people say into design decisions.",
-        "seen": "Seen in <a href=\"#\" data-project=\"aldente\">Al Dente</a>, <a href=\"#\" data-project=\"ux-audit\">DonorsChoose UX Audit</a>"
-      },
-      {
-        "title": "Figma &amp; prototyping",
-        "body": "Paper sketches first, then Figma prototypes that change as research findings come in.",
-        "seen": "Seen in <a href=\"#\" data-project=\"aldente\">Al Dente</a>"
-      },
-      {
-        "title": "Front-end development",
-        "body": "Responsive, accessible interfaces in HTML, CSS, and JavaScript, with React on team and client sites.",
-        "seen": "Seen in <a href=\"#\" data-project=\"ouro\">Ouro Room</a>, <a href=\"#\" data-project=\"hyperdrive\">Hyperdrive</a>"
-      }
-    ]
-  },
-  "tools": {
-    "eyebrow": "Tools",
-    "title": "What I work in.",
-    "groups": [
-      {
-        "name": "Design",
-        "items": [
-          "Figma",
-          "Photoshop",
-          "Illustrator",
-          "InDesign",
-          "Canva",
-          "Procreate",
-          "Glyphs",
-          "Adobe Font Development Kit"
-        ]
-      },
-      {
-        "name": "Image &amp; video",
-        "items": [
-          "DSLR photography",
-          "After Effects",
-          "Premiere Pro"
-        ]
-      },
-      {
-        "name": "Development",
-        "items": [
-          "HTML",
-          "CSS",
-          "JavaScript",
-          "TypeScript",
-          "React",
-          "Vite",
-          "Mantine",
-          "Docker",
-          "Python",
-          "Processing",
-          "p5.js"
-        ]
-      },
-      {
-        "name": "Sound, 3D &amp; fabrication",
-        "items": [
-          "Ableton Live",
-          "MIDI &amp; sound synthesis",
-          "Blender",
-          "Rhino 3D",
-          "Fusion 360",
-          "SolidWorks",
-          "PrusaSlicer",
-          "3D printing",
-          "Arduino",
-          "Circuit design"
-        ]
-      },
-      {
-        "name": "Research",
-        "items": [
-          "Interview guides",
-          "User interviews",
-          "Affinity mapping",
-          "Heuristic reviews",
-          "WCAG audits"
-        ]
-      },
-      {
-        "name": "Workspace",
-        "items": [
-          "Google Workspace",
-          "Microsoft Office",
-          "GitHub"
-        ]
-      }
-    ]
-  },
-  "ai": {
-    "eyebrow": "Process",
-    "title": "How I use AI.",
-    "intro": "AI helps me build faster. It doesn’t replace research, judgment, or taste.",
-    "items": [
-      {
-        "title": "Building and debugging",
-        "body": "I use coding assistants like Claude Code to scaffold, refactor, and debug front-end work, then review and test every change myself. This site and the Ouro Room redesign were built that way."
-      },
-      {
-        "title": "Research stays human",
-        "body": "Interviews, synthesis, and design decisions come from real people. I don’t use AI to stand in for participants or to write findings."
-      },
-      {
-        "title": "Open about it",
-        "body": "I say when work is AI-assisted, and I can walk through the decisions behind it."
-      },
-      {
-        "title": "Thinking about the impact",
-        "body": "As a Learning Assistant for Meaning of Information Technology, I think about what AI means for privacy, creative work, and our media habits."
-      }
-    ]
-  },
-  "ux": {
-    "eyebrow": "UX",
-    "title": "UX case studies."
-  },
-  "typography": {
-    "eyebrow": "Typography",
-    "title": "Type and package design."
+  "work": {
+    "eyebrow": "Work",
+    "title": "Selected projects."
   },
   "atlas": {
     "title": "B.S. Creative Technology &amp; Design · CU Boulder ATLAS",
@@ -188,11 +54,12 @@
       {
         "posts": "hyperloop",
         "name": "Hyperloop at CU Boulder",
-        "role": "Front-End Web Developer &amp; Marketing Team Member · Fall 2024 — Present",
-        "made": "Posters, newsletters, merch, and social media for the club, plus its internal finance and equipment tool, <a href=\"#\" data-project=\"hyperdrive\">Hyperdrive</a>.",
+        "role": "Front-End Web Developer &amp; Marketing Team Member · Fall 2024 — Fall 2025",
+        "made": "Merch, social media, seven monthly newsletters sent to 200+ people, and the sponsorship packet that helped raise $231,801, plus the club’s internal finance and equipment tool, <a href=\"#\" data-project=\"hyperdrive\">Hyperdrive</a>.",
         "tools": [
           "Photoshop",
           "Illustrator",
+          "InDesign",
           "React",
           "TypeScript",
           "Mantine"
@@ -214,8 +81,8 @@
       {
         "posts": "ktp",
         "name": "Kappa Theta Pi",
-        "role": "Executive Vice President, Marketing · Spring 2024 — Present",
-        "made": "Rush branding, social media posts, and print posters for CU Boulder's technology fraternity.",
+        "role": "Executive Vice President, Marketing · Spring 2024 — Fall 2025",
+        "made": "120+ social posts and print posters for CU Boulder's technology fraternity, contributing to a 38% increase in followers, plus recruitment presentations to classes of 100+ students that grew pledge applications 7x (from 6 to 42).",
         "tools": [
           "Photoshop",
           "Canva"

@@ -303,7 +303,7 @@
       "kicker": "Web App · UX + Front-end",
       "tone": "mustard",
       "tagline": "Making a club’s finances and equipment easier to navigate.",
-      "tldr": "Hyperdrive is the internal tool CU Boulder’s Hyperloop team uses to track equipment, inventory, contacts, expenses, and budgets. It was built for function first. I brought a design eye to it: tables that line up, spending you can see at a glance, and a look that matches the Hyperloop brand.",
+      "tldr": "Hyperdrive is the internal tool CU Boulder’s Hyperloop team (20+ members) uses to track equipment, inventory, contacts, expenses, and budgets. It was built for function first. I brought a design eye to it: tables that line up, spending you can see at a glance, and a look that matches the Hyperloop brand.",
       "meta": [
         [
           "Type",
@@ -450,7 +450,7 @@
       "kicker": "UX Research · Accessibility",
       "tone": "teal",
       "tagline": "Finding ways to make classroom giving easier to navigate.",
-      "tldr": "For UX Design 2, a course in my UX certificate, I audited DonorsChoose against Nielsen’s heuristics and WCAG. The site has strong foundations; the biggest opportunities are clearer wayfinding, consistent calls to action, and a handful of accessibility fixes.",
+      "tldr": "For UX Design 2, a course in my UX certificate, I audited DonorsChoose against Nielsen’s 10 usability heuristics and WCAG, finding 50+ issues across visual design, content, and information architecture. The site has strong foundations; the biggest opportunities are clearer wayfinding, consistent calls to action, and a handful of accessibility fixes.",
       "image": {
         "src": "public/images/ux-audit-cover.jpg",
         "alt": "Title slide for the DonorsChoose UX audit presentation"
@@ -475,7 +475,7 @@
         ],
         [
           "Methods",
-          "Heuristics, WCAG review, persona + user flow"
+          "Heuristics, WCAG review, 2 personas, 3 user flows"
         ],
         [
           "Context",
@@ -493,7 +493,7 @@
             "Reviewed the experience against Nielsen’s 10 usability heuristics",
             "Evaluated screen-reader order, keyboard navigation, focus visibility, and color contrast",
             "Mapped the information architecture and a donor’s path to supporting a classroom",
-            "Created a donor persona and reviewed visual design, content, and navigation"
+            "Created two personas and mapped three user flows, pinpointing friction in the map feature, then reviewed visual design, content, and navigation"
           ]
         },
         {
@@ -518,8 +518,8 @@
       "links": [],
       "category": "ux",
       "outcome": {
-        "value": "4 priorities",
-        "text": "for DonorsChoose: navigation and page context, simpler content paths, visible back navigation, and clearer filter rules."
+        "value": "20 recommendations",
+        "text": "ranked by user impact and business value, led by four priorities: navigation and page context, simpler content paths, visible back navigation, and clearer filter rules."
       }
     },
     "aldente": {
@@ -528,7 +528,7 @@
       "kicker": "Capstone · UX Research",
       "tone": "tomato",
       "tagline": "A recipe app with an e-ink hardware extension, still cooking.",
-      "tldr": "In progress, wrapping up April 2027. My capstone team is building a recipe app for storing recipes, with an e-ink hardware extension. After user testing, we’ll evaluate what the community actually needs.",
+      "tldr": "In progress, wrapping up April 2027. My capstone team of three is building a recipe-sharing app with an e-ink hardware extension. I lead discovery research: 15 semi-structured interviews with cooking enthusiasts, synthesized through affinity mapping into the problem we’re solving.",
       "sticker": "Coming soon",
       "titleLogo": {
         "src": "assets/aldente/logo-wordmark-clear.png"
@@ -544,7 +544,7 @@
         ],
         [
           "Methods",
-          "Interviews, affinity mapping, Figma prototypes"
+          "15 interviews, affinity mapping, Figma prototypes"
         ],
         [
           "Status",
@@ -686,11 +686,15 @@
       "kicker": "Creative Technology &amp; Design · CU Boulder ATLAS",
       "tone": "tomato",
       "tagline": "I research, iterate on, and build visually pleasing apps that people enjoy using.",
-      "tldr": "Creative Technology and Design student at CU Boulder, graduating May 2027. I design and build apps people enjoy using, across brand identity, UI/UX design, UX research, graphic design, and front-end development, and as a Learning Assistant for Meaning of Information Technology I care about the ethics of tech and our media habits.",
+      "tldr": "Creative Technology and Design student at CU Boulder with a certificate in User Experience Design, graduating May 2027. I design and build apps people enjoy using, across brand identity, UI/UX design, UX research, graphic design, and front-end development, and as a Learning Assistant for Meaning of Information Technology I care about the ethics of tech and our media habits.",
       "meta": [
         [
           "Studying",
           "B.S. Creative Technology &amp; Design"
+        ],
+        [
+          "Certificate",
+          "User Experience Design"
         ],
         [
           "Graduating",
@@ -708,46 +712,73 @@
       "sections": [
         {
           "heading": "About me",
-          "body": "<p>I studied environmental design before switching to Creative Technology and Design, and years of working in restaurants taught me to notice what people need. Outside of school, I help run Ouro Room, a collective for local artists, and I draw.</p>"
+          "body": "<p>I studied environmental design before switching to Creative Technology and Design, and years of working in restaurants and cafes taught me to notice what people need. Outside of school, I help run Ouro Room, a collective for local artists. I also draw, play volleyball, blog about interior design, and write essays on Substack.</p>"
+        },
+        {
+          "heading": "What I focus on",
+          "list": [
+            "<strong>Brand identity:</strong> Logos, visual identities, and style guides that carry one look across web, social, print, and merch. <span class=\"note\">Seen in <a href=\"projects/ouro.html\">Ouro Room</a>, <a href=\"projects/brewing.html\">Bad Decisions Brewing</a>, <a href=\"./#experience\">Hyperloop</a>.</span>",
+            "<strong>Graphic design:</strong> Posters, social posts, newsletters, merch, and packaging, designed for screen and print. <span class=\"note\">Seen in <a href=\"./#experience\">Marketing</a>, <a href=\"projects/brewing.html\">Bad Decisions Brewing</a>.</span>",
+            "<strong>UX research:</strong> Interview guides, affinity mapping, heuristic reviews, and accessibility audits that turn what people say into design decisions. <span class=\"note\">Seen in <a href=\"projects/aldente.html\">Al Dente</a>, <a href=\"projects/ux-audit.html\">DonorsChoose UX Audit</a>.</span>",
+            "<strong>Figma &amp; prototyping:</strong> Paper sketches first, then Figma prototypes that change as research findings come in. <span class=\"note\">Seen in <a href=\"projects/aldente.html\">Al Dente</a>.</span>",
+            "<strong>Front-end development:</strong> Responsive, accessible interfaces in HTML, CSS, and JavaScript, with React on team and client sites. <span class=\"note\">Seen in <a href=\"projects/ouro.html\">Ouro Room</a>, <a href=\"projects/hyperdrive.html\">Hyperdrive</a>.</span>"
+          ]
         },
         {
           "type": "dropdowns",
           "heading": "Experience",
           "items": [
             {
-              "title": "UX Researcher · Al Dente capstone · 2026 – now",
-              "body": "Leading discovery research for a community recipe app: interview guide, interviews with home cooks, and affinity mapping."
+              "title": "UX Researcher · Al Dente capstone · Fall 2026 – now",
+              "body": "Leading discovery research for a 3-person team building a recipe-sharing app: 15 semi-structured interviews with cooking enthusiasts, a non-leading interview guide, and affinity mapping that sets the team’s product direction."
             },
             {
-              "title": "Learning Assistant · Meaning of Information Technology, ATLAS",
-              "body": "Helping students think critically about the ethics of technology and our media habits."
+              "title": "Learning Assistant · ATLS 2000: Meaning of Information Technology · Fall 2025 – Fall 2026",
+              "body": "Facilitate presentations on the ethics of technology and AI, grade papers against detailed rubrics, and give input on assignment design."
             },
             {
-              "title": "Front-end developer &amp; marketing · Hyperloop · 2024 – now",
-              "body": "Internal tools in React and TypeScript, plus merch, social media, newsletters, and the sponsorship packet."
+              "title": "Front-end developer &amp; marketing · Hyperloop · Fall 2024 – Fall 2025",
+              "body": "Built an internal data tracking system used by 20+ team members in React and TypeScript, with a focus on usability and WCAG accessibility. Designed merch, social media, seven monthly newsletters for 200+ people, and the sponsorship packet that helped raise $231,801."
             },
             {
-              "title": "EVP of Marketing · Kappa Theta Pi · 2024 – now",
-              "body": "Recruitment branding, presentations, social posts, and posters."
+              "title": "EVP of Marketing · Kappa Theta Pi · Spring 2024 – Fall 2025",
+              "body": "Presented to classes of 100+ computer science students, driving a 7x increase in pledge applications (6 to 42). Designed 120+ social posts and posters, contributing to a 38% increase in followers."
             },
             {
               "title": "Founding member · Ouro Room · 2024 – now",
               "body": "Designed and built the website, the logo and identity, and the social media."
             },
             {
-              "title": "Restaurants · Bucatino, Naked Lunch · 2022 – now",
-              "body": "Fast-paced service and relaying guest feedback to the kitchen."
+              "title": "Barista · Fen’s Cafe · Sept 2025 – Aug 2026",
+              "body": "Ran the cafe solo on 8-hour shifts, handling rushes of up to $2,400 in four hours. Designed the menus, illustrated the signs, and got to know 20+ regulars by their orders."
+            },
+            {
+              "title": "Assistant Manager · Naked Lunch · 2022 – 2024",
+              "body": "Led shifts, trained new team members on prep and opening and closing, and kept inventory and daily prep stocked through peak lunch rushes."
             }
+          ]
+        },
+        {
+          "heading": "How I use AI",
+          "body": "<p>AI helps me build faster. It doesn’t replace research, judgment, or taste.</p>",
+          "list": [
+            "<strong>Building and debugging:</strong> I use coding assistants like Claude Code to scaffold, refactor, and debug front-end work, then review and test every change myself. This site and the Ouro Room redesign were built that way.",
+            "<strong>Research stays human:</strong> Interviews, synthesis, and design decisions come from real people. I don’t use AI to stand in for participants or to write findings.",
+            "<strong>Open about it:</strong> I say when work is AI-assisted, and I can walk through the decisions behind it.",
+            "<strong>Thinking about the impact:</strong> As a Learning Assistant for Meaning of Information Technology, I think about what AI means for privacy, creative work, and our media habits."
           ]
         },
         {
           "heading": "Skills",
           "list": [
-            "<strong>Design:</strong> Figma, Photoshop, Illustrator, InDesign, Canva, Procreate, Glyphs",
+            "<strong>UX research:</strong> user interviews, interview guide design, usability testing, affinity mapping, heuristic evaluation, personas, user flows, WCAG audits",
+            "<strong>UX &amp; visual design:</strong> wireframing, prototyping, visual design, social media &amp; print design, accessibility (WCAG)",
+            "<strong>Design tools:</strong> Figma, Photoshop, Illustrator, InDesign, Canva, Procreate, Glyphs, Adobe Font Development Kit",
             "<strong>Image &amp; video:</strong> DSLR photography, After Effects, Premiere Pro",
-            "<strong>Research:</strong> interviews, interview guides, affinity mapping, heuristic reviews, WCAG audits",
-            "<strong>Web &amp; code:</strong> HTML, CSS, JavaScript, TypeScript, React, Python, Processing, p5.js, Docker",
-            "<strong>Sound, 3D &amp; fabrication:</strong> Ableton Live, Blender, Rhino 3D, Fusion 360, SolidWorks, PrusaSlicer, Arduino"
+            "<strong>Web development:</strong> HTML, CSS, JavaScript, TypeScript, React, Vite, Mantine, Docker, Git/GitHub, Python, Processing, p5.js",
+            "<strong>Sound, 3D &amp; fabrication:</strong> Ableton Live, MIDI &amp; sound synthesis, Blender, Rhino 3D, Fusion 360, SolidWorks, PrusaSlicer, 3D printing, Arduino, circuit design",
+            "<strong>Workspace:</strong> Google Workspace, Microsoft Office",
+            "<strong>Restaurant &amp; hospitality:</strong> customer service, team leadership &amp; training, food safety, espresso, POS &amp; cash handling, inventory, opening &amp; closing"
           ]
         }
       ],
