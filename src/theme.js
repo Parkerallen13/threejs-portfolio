@@ -1,15 +1,19 @@
 import './lamp.css'
-import palette from './data/theme.json'
+import './looks.css'
+import theme from './data/theme.json'
 import { INK, readable } from './contrast.js'
 
-// Dark/light mode, toggled by the fringed corner lamp. Shared by the homepage and project pages.
-const MODE_KEY = 'portfolio-mode'
+// The site theme and dark/light mode, shared by every page. src/data/theme.json (picked in the
+// local admin) sets the colors, the font pairing, the halftone dots, the starting `mode`, and the
+// `look` (data-look on <html>), which src/looks.css uses for the badge, layout, and textures.
+// The fringed corner lamp flips dark/light.
 
-// The theme from src/data/theme.json (picked in the local admin), layered over the stylesheets'
-// defaults: per-mode colors, the mid-tone project fills, the halftone dots, and the font pairing.
+const root = document.documentElement
+const MODE_KEY = 'portfolio-mode'
 const MODE_TOKENS = ['bg', 'fg', 'muted', 'tomato', 'mustard', 'teal']
 const TONES = ['tomato', 'mustard', 'teal']
 const isHex = (value) => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(value)
+const safe = (value) => (/^[\w\s'",.-]+$/.test(String(value)) ? value : null)
 
 // Every text color is held to WCAG AA (4.5:1) against its background, whatever the theme file says,
 // and each project fill gets a text-safe twin per mode for labels drawn in that color.
@@ -19,16 +23,15 @@ function legible(colors = {}) {
     .map((token) => [token, token === 'bg' ? colors.bg : readable(colors[token], colors.bg)]))
 }
 
-function applyPalette() {
-  const dark = legible(palette.dark)
-  const light = legible(palette.light)
-  const tones = Object.fromEntries(TONES.filter((t) => isHex(palette.tones?.[t])).map((t) => [t, readable(palette.tones[t], INK)]))
+function applyTheme() {
+  const dark = legible(theme.dark)
+  const light = legible(theme.light)
+  const tones = Object.fromEntries(TONES.filter((t) => isHex(theme.tones?.[t])).map((t) => [t, readable(theme.tones[t], INK)]))
   const vars = (colors) => Object.entries(colors).map(([token, value]) => `--${token}: ${value};`).join(' ')
   const toneVars = (bg) => Object.entries(tones)
     .map(([token, value]) => `--tone-${token}: ${value}; --tone-${token}-text: ${bg ? readable(value, bg) : value};`)
     .join(' ')
-  const fonts = palette.fonts ?? {}
-  const safe = (value) => (/^[\w\s'",.-]+$/.test(String(value)) ? value : null)
+  const fonts = theme.fonts ?? {}
   const fontVars = ['heading', 'body', 'accent', 'display']
     .filter((role) => fonts[role] && safe(fonts[role]))
     .map((role) => `--font-${role}: ${fonts[role]};`)
@@ -37,9 +40,9 @@ function applyPalette() {
     .concat(Number(fonts.weight) > 0 ? `--heading-weight: ${Number(fonts.weight)};` : [])
     .join(' ')
   const style = document.createElement('style')
-  style.dataset.theme = palette.name ?? ''
+  style.dataset.theme = theme.name ?? ''
   style.textContent = [
-    `:root { ${vars(dark)} ${toneVars(dark.bg)} ${fontVars}${palette.dots === false ? ' --halftone: none;' : ''} }`,
+    `:root { ${vars(dark)} ${toneVars(dark.bg)} ${fontVars}${theme.dots === false ? ' --halftone: none;' : ''} }`,
     `[data-mode='light'] { ${vars(light)} ${toneVars(light.bg)} }`,
   ].join('\n')
   document.head.append(style)
@@ -49,8 +52,28 @@ function applyPalette() {
     link.href = `https://fonts.googleapis.com/css2?${fonts.google}&display=swap`
     document.head.append(link)
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', palette.dark?.bg ?? '#1d1a16')
+  root.dataset.look = /^[a-z-]+$/.test(theme.look ?? '') ? theme.look : 'plain'
 }
+
+function readMode() {
+  try {
+    const saved = localStorage.getItem(MODE_KEY)
+    if (saved === 'dark' || saved === 'light') return saved
+  } catch {
+    // No browser storage: use the theme's starting mode
+  }
+  return theme.mode === 'light' ? 'light' : 'dark'
+}
+
+let mode = readMode()
+
+// The browser's toolbar color follows the page background
+const paintChrome = () => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme[mode]?.bg ?? '#1d1a16')
+
+// Applied as soon as this module loads, before the page renders, so nothing flashes
+applyTheme()
+root.dataset.mode = mode
+paintChrome()
 
 // The shade's scalloped hem: three panels dipping between the seams.
 const HEM = [
@@ -137,37 +160,27 @@ const LAMP_SVG = `
     </g>
   </svg>`
 
-function readMode() {
-  try {
-    return localStorage.getItem(MODE_KEY) ?? 'dark'
-  } catch {
-    return 'dark'
-  }
-}
-
 export function initThemeToggle(button) {
-  const root = document.documentElement
-  let mode = readMode()
-
-  function render() {
-    root.dataset.mode = mode
-    const label = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-    button.setAttribute('aria-label', label)
-    button.title = label
+  if (!button) return
+  const label = () => {
+    const text = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+    button.setAttribute('aria-label', text)
+    button.title = text
   }
 
-  applyPalette()
   button.innerHTML = LAMP_SVG
-  render()
+  label()
 
   button.addEventListener('click', () => {
     mode = mode === 'dark' ? 'light' : 'dark'
+    root.dataset.mode = mode
     try {
       localStorage.setItem(MODE_KEY, mode)
     } catch {
       // Theme switching still works for this page view without browser storage.
     }
-    render()
+    label()
+    paintChrome()
     button.classList.remove('is-pulled')
     void button.offsetWidth // restart the pull-chain animation
     button.classList.add('is-pulled')

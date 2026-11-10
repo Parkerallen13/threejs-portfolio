@@ -1,6 +1,6 @@
 // Color tokens each theme sets: per-mode colors, plus the mid-tone fills used on project covers and
 // case-study pages (`tones`, which sit behind dark text). The saved themes themselves live in
-// admin/themes.json so they can be added, shuffled, and deleted from the admin.
+// src/data/themes.json so they can be added, shuffled, and deleted from the admin.
 export const TOKENS = {
   dark: ['bg', 'fg', 'muted', 'tomato', 'mustard', 'teal'],
   light: ['bg', 'fg', 'muted', 'tomato', 'mustard', 'teal'],
@@ -47,4 +47,17 @@ export const FONT_PAIRS = [
     weight: 400,
     google: 'family=Bebas+Neue&family=Manrope:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500',
   },
+  {
+    name: 'Ledger',
+    note: 'Inky display serif, a bookish serif for reading, and typewriter stamps.',
+    heading: "'DM Serif Display', Georgia, serif",
+    body: "'Lora', Georgia, serif",
+    accent: "'DM Serif Display', Georgia, serif",
+    display: "'Special Elite', 'Courier New', monospace",
+    tracking: '-0.01em',
+    scale: 0.94,
+    weight: 400,
+    google: 'family=DM+Serif+Display:ital@0;1&family=Lora:wght@400..700&family=Special+Elite',
+  },
 ]
+

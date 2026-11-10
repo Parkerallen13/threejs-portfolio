@@ -57,19 +57,28 @@ document.querySelector('[data-badge-fields]').innerHTML = site.intro.badge.field
 // One grid of every project: UX first, then typography, each in the admin's order
 const projectCard = (id, index) => {
   const project = PROJECTS[id]
-  const cover = project.image
-    ? `<img src="${project.image.src}" alt="${project.image.alt}" loading="lazy" decoding="async" />`
-    : project.coverText
-      ? `<span class="project-card__cover-text">${project.coverText}</span>`
-      : `<span class="project-card__number" aria-hidden="true">${pad(index + 1)}</span>`
+  // `cover` is a homepage-only cover (a logo on a flat color); `image` is shared with the project page's hero
+  const cover = project.cover
+    ? `<img class="project-card__cover-logo" src="${project.cover.src}" alt="${project.cover.alt}" loading="lazy" decoding="async" />`
+    : project.image
+      ? `<img src="${project.image.src}" alt="${project.image.alt}" loading="lazy" decoding="async" />`
+      : project.coverText
+        ? `<span class="project-card__cover-text">${project.coverText}</span>`
+        : `<span class="project-card__number" aria-hidden="true">${pad(index + 1)}</span>`
+  // Unfinished projects get a tape strip across the cover. The label repeats so the tape runs edge to
+  // edge; screen readers hear it once, from the link's label.
+  const soon = !project.draft && project.sticker
+  const tape = soon
+    ? `<span class="project-card__tape" aria-hidden="true">${[0, 1, 2].map(() => `<span>${project.sticker}</span>`).join('<span>✦</span>')}</span>`
+    : ''
 
   return `
     <article class="project-card reveal" style="--reveal-delay: ${(index % 3) * 80}ms">
-      <a class="project-card__link" href="${projectUrl(id)}" aria-label="View ${project.title}">
-        <div class="project-card__cover project-card__cover--${project.tone}">
+      <a class="project-card__link" href="${projectUrl(id)}" aria-label="View ${project.title}${soon ? ` (${project.sticker})` : ''}">
+        <div class="project-card__cover project-card__cover--${project.tone}"${project.cover?.bg ? ` style="--tone: ${project.cover.bg}"` : ''}>
           ${cover}
-          ${project.draft ? '<span class="project-card__sticker project-card__sticker--draft">Draft</span>' : project.sticker ? `<span class="project-card__sticker">${project.sticker}</span>` : ''}
-          ${project.logo ? `<span class="project-card__logo" style="--logo-bg: ${project.logo.bg}"><img src="${project.logo.src}" alt="" /></span>` : ''}
+          ${project.draft ? '<span class="project-card__sticker project-card__sticker--draft">Draft</span>' : tape}
+          ${project.logo && !project.cover ? `<span class="project-card__logo" style="--logo-bg: ${project.logo.bg}"><img src="${project.logo.src}" alt="" /></span>` : ''}
           <span class="project-card__arrow" aria-hidden="true">↗</span>
         </div>
         <div class="project-card__details">

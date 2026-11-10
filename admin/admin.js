@@ -62,6 +62,7 @@ function renderLogin(message = '') {
       <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
       ${message ? `<p class="login__error" role="alert">${esc(message)}</p>` : ''}
       <button type="submit">Log in</button>
+      <a class="login__back" href="/">← Back to the site</a>
     </form>`
   app.querySelector('[data-login]').addEventListener('submit', async (event) => {
     event.preventDefault()
@@ -82,6 +83,7 @@ function renderSetup() {
       <h1>Set an admin password</h1>
       <p>Run this in the project folder, then restart <code>npm run dev</code>:</p>
       <pre><code>node admin/set-password.mjs &lt;username&gt; &lt;password&gt;</code></pre>
+      <a class="login__back" href="/">← Back to the site</a>
     </section>`
 }
 
@@ -416,7 +418,8 @@ app.addEventListener('submit', (event) => {
   const values = new FormData(form)
 
   if (form.matches('[data-custom-theme]')) {
-    const theme = { name: data.theme.name, dots: values.has('dots'), fonts: data.theme.fonts }
+    // Fine-tuning colors keeps the theme's look (badge, layout, textures) and its starting mode
+    const theme = { name: data.theme.name, look: data.theme.look, mode: data.theme.mode, dots: values.has('dots'), fonts: data.theme.fonts }
     for (const [group, tokens] of Object.entries(TOKENS)) {
       theme[group] = Object.fromEntries(tokens.map((token) => [token, values.get(`${group}.${token}`)]))
     }

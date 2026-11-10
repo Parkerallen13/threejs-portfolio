@@ -55,7 +55,7 @@
         "posts": "hyperloop",
         "name": "Hyperloop at CU Boulder",
         "role": "Front-End Web Developer &amp; Marketing Team Member · Fall 2024 — Fall 2025",
-        "made": "Merch, social media, seven monthly newsletters sent to 200+ people, and the sponsorship packet that helped raise $231,801, plus the club’s internal finance and equipment tool, <a href=\"#\" data-project=\"hyperdrive\">Hyperdrive</a>.",
+        "made": "",
         "tools": [
           "Photoshop",
           "Illustrator",
@@ -82,7 +82,7 @@
         "posts": "ktp",
         "name": "Kappa Theta Pi",
         "role": "Executive Vice President, Marketing · Spring 2024 — Fall 2025",
-        "made": "120+ social posts and print posters for CU Boulder's technology fraternity, contributing to a 38% increase in followers, plus recruitment presentations to classes of 100+ students that grew pledge applications 7x (from 6 to 42).",
+        "made": "",
         "tools": [
           "Photoshop",
           "Canva"
@@ -117,16 +117,16 @@
   "backdrop": [
     {
       "drawing": "02-botanical-linework.webp",
-      "top": 4.82,
-      "left": 62.04,
+      "top": 1.03,
+      "left": 0,
       "size": 1.25,
       "speed": -0.28,
       "turn": 18
     },
     {
       "drawing": "05-blue-flourish.webp",
-      "top": 13.92,
-      "left": 7.3,
+      "top": 15.48,
+      "left": 33.51,
       "size": 1.45,
       "speed": -0.26,
       "turn": -10
@@ -140,14 +140,6 @@
       "turn": 45
     },
     {
-      "drawing": "08-coral-column.webp",
-      "top": 39.94,
-      "left": 26.8,
-      "size": 1.15,
-      "speed": -0.38,
-      "turn": -45
-    },
-    {
       "drawing": "09-red-flourish.webp",
       "top": 66.37,
       "left": 69.96,
@@ -157,8 +149,8 @@
     },
     {
       "drawing": "13-blue-linework.webp",
-      "top": 72.15,
-      "left": 9.16,
+      "top": 42.34,
+      "left": 16.9,
       "size": 1.1,
       "speed": -0.4,
       "turn": -36

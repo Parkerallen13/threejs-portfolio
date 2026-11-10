@@ -67,6 +67,8 @@ button:disabled { opacity: 0.35; cursor: default; }
 .login input:focus { border-color: var(--ink); outline: none; }
 .login button { padding: 10px; border: 0; border-radius: 10px; color: var(--paper); background: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
 .login .login__error { color: #b53725; font-weight: 700; }
+.login__back { padding: 8px 10px; border: 2px solid var(--line); border-radius: 10px; color: var(--ink); font-weight: 700; text-align: center; text-decoration: none; }
+.login__back:hover, .login__back:focus-visible { border-color: var(--ink); }
 
 /* ---------- Layout ---------- */
 
@@ -294,3 +296,25 @@ button:disabled { opacity: 0.35; cursor: default; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Font pairings: a row of cards like the saved themes */
+.fonts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.font-pair {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+.font-pair.is-current { border-color: var(--ink); box-shadow: 4px 4px 0 var(--accent); }
+.font-pair h4, .font-pair p { margin: 0; }
+.font-pair__note { color: var(--muted); font-size: 0.86rem; }
+.font-pair .button { justify-self: start; }

@@ -7,6 +7,23 @@ import { contentAssets } from './plugins/content-assets.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 
+// Pages open in the default theme's starting mode (src/data/theme.json `mode`), so a light theme
+// never flashes dark while the scripts load, and connect to Google Fonts early, since theme.js asks
+// for the theme's fonts as soon as it runs
+const themeMode = () => ({
+  name: 'theme-mode',
+  transformIndexHtml(html) {
+    const { mode } = JSON.parse(readFileSync(resolve(root, 'src/data/theme.json'), 'utf8'))
+    return {
+      html: html.replace('data-mode="dark"', `data-mode="${mode === 'light' ? 'light' : 'dark'}"`),
+      tags: [
+        { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' }, injectTo: 'head-prepend' },
+        { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }, injectTo: 'head-prepend' },
+      ],
+    }
+  },
+})
+
 export default defineConfig(({ command, mode }) => {
   // Every projects/<slug>.html is a page, including ones added from the local admin, except
   // drafts, which stay on this computer until they're posted
@@ -21,7 +38,7 @@ export default defineConfig(({ command, mode }) => {
   return {
     // GitHub Pages serves this repo at /threejs-portfolio/
     base: command === 'build' ? '/threejs-portfolio/' : '/',
-    plugins: [contentAssets(), adminPlugin({ user: env.ADMIN_USER, passwordHash: env.ADMIN_PASSWORD_HASH })],
+    plugins: [themeMode(), contentAssets(), adminPlugin({ user: env.ADMIN_USER, passwordHash: env.ADMIN_PASSWORD_HASH })],
     build: {
       rollupOptions: {
         input: {

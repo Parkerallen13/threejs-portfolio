@@ -11,7 +11,7 @@ const DATA_FILES = {
   site: 'src/data/site.json',
   projects: 'src/data/projects.json',
   theme: 'src/data/theme.json',
-  themes: 'admin/themes.json',
+  themes: 'src/data/themes.json',
 }
 const POST_FOLDERS = ['hyperloop', 'ktp']
 const UPLOAD_FOLDERS = ['uploads', 'experience/hyperloop', 'experience/ktp', 'drawings', 'drawings/cutouts']

@@ -1,4 +1,5 @@
 import './project.css'
+import './layouts.css'
 import { PROJECTS, PROJECT_ORDER, projectUrl } from './projects.js'
 import { initThemeToggle } from './theme.js'
 import { initAura } from './motion.js'
@@ -14,6 +15,9 @@ const index = PROJECT_ORDER.indexOf(slug)
 const nextSlug = PROJECT_ORDER[(index + 1) % PROJECT_ORDER.length]
 const next = PROJECTS[nextSlug]
 const number = index >= 0 ? String(index + 1).padStart(2, '0') : null
+
+// The sidebar layout (src/layouts.css): key facts and a contents list beside the story
+document.documentElement.dataset.layout = 'sidebar'
 
 // Hooks for the local edit mode (src/edit.js): where each piece of text or image lives in
 // src/data/projects.json. Left out of the production build.
@@ -161,21 +165,13 @@ const sections = shown
     </section>`)
   .join('')
 
-// Jump links so a skimming reader can go straight to process, results, or learnings
+// Sidebar: a contents list that follows along as you read
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')
-const jump = shown.length >= 3
-  ? `<nav class="jump" aria-label="On this page">
-      <span>On this page</span>
+const toc = shown.length >= 2
+  ? `<nav class="toc" aria-label="On this page">
+      <p class="label">On this page</p>
       ${shown.map(({ s, id }) => `<a href="#${id}">${plain(s.heading).replace(/:.*$/, '')}</a>`).join('')}
     </nav>`
-  : ''
-
-const outcome = project.outcome
-  ? `<section class="outcome" aria-label="Outcome">
-      <p class="outcome__label">Outcome</p>
-      <p class="outcome__value"${edit('outcome.value')}>${project.outcome.value}</p>
-      <p class="outcome__text"${edit('outcome.text')}>${project.outcome.text}</p>
-    </section>`
   : ''
 
 // A live site or document in a browser-style window, in place of a static screenshot
@@ -213,23 +209,64 @@ const tour = project.tour
   : ''
 
 const shot = project.image && !project.comingSoon
-  ? `<figure class="shot">
-      <img src="${project.image.src}" alt="${project.image.alt}"${editImg('image.src')} />
-      ${project.logo ? `<span class="shot__logo" style="--logo-bg: ${project.logo.bg}"><img src="${project.logo.src}" alt="${project.logo.alt}" /></span>` : ''}
-    </figure>`
+  ? `<figure class="shot"><img src="${project.image.src}" alt="${project.image.alt}"${editImg('image.src')} /></figure>`
   : ''
+const media = embed || tour || shot
 
 const comingSoon = project.comingSoon
-  ? `<section class="poster coming-soon"><p>Status</p><strong>Coming soon</strong></section>`
+  ? '<p class="soon"><strong>Coming soon</strong> This case study is still in the works.</p>'
   : ''
 
 const title = project.titleLogo
   ? `<h1 class="title-logo"><img src="${project.titleLogo.src}" alt="${project.titleLogo.alt ?? project.title}"${editImg('titleLogo.src')} /></h1>`
-  : `<h1${project.titleStyle === 'plain' ? ' class="title-plain"' : ''}${edit('title')}>${project.title}</h1>`
+  : `<h1${edit('title')}>${project.title}</h1>`
 
-const links = project.links
-  .map((l) => `<a class="poster__link" href="${l.href}"${l.href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${l.label} &rarr;</a>`)
-  .join('')
+// The pieces each layout arranges
+const hero = `
+  <header class="hero">
+    <p class="kicker">${number ? `<span>${number}</span> · ` : ''}<span${edit('kicker')}>${project.kicker}</span></p>
+    ${title}
+    <p class="lede"${edit('tagline')}>${project.tagline}</p>
+    ${project.script ? `<p class="script"${edit('script')}>${project.script}</p>` : ''}
+  </header>`
+const summary = `<p class="summary"${edit('tldr')}>${project.tldr}</p>`
+const facts = `<dl class="facts">${meta}</dl>`
+const outcome = project.outcome
+  ? `<p class="callout"><strong${edit('outcome.value')}>${project.outcome.value}</strong> <span${edit('outcome.text')}>${project.outcome.text}</span></p>`
+  : ''
+const crossLink = project.crossLink
+  ? `<a class="cross-link" href="${home}${project.crossLink.href}"><span${edit('crossLink.label')}>${project.crossLink.label}</span> <span aria-hidden="true">&rarr;</span></a>`
+  : ''
+const links = project.links.length
+  ? `<section class="links-block">
+      <h2>${project.linksLabel ?? 'Take a look for yourself'}</h2>
+      <div class="links-block__list">
+        ${project.links.map((l) => `<a href="${l.href}"${l.href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${l.label} <span aria-hidden="true">&rarr;</span></a>`).join('')}
+      </div>
+    </section>`
+  : ''
+const nextLink = `
+  <a class="next-link" href="${projectUrl(nextSlug)}">
+    <span class="label">${number ? 'Next project' : 'See my work'}</span>
+    <strong>${next.title} <span aria-hidden="true">&rarr;</span></strong>
+  </a>`
+
+const layout = `
+  <aside class="rail">
+    ${hero}
+    ${facts}
+    ${outcome}
+    ${toc}
+  </aside>
+  <div class="flow">
+    ${summary}
+    ${crossLink}
+    ${media}
+    ${comingSoon}
+    ${sections}
+    ${links}
+    ${nextLink}
+  </div>`
 
 document.title = `${project.title} — Parker Allen`
 document.querySelector('#app').innerHTML = `
@@ -241,38 +278,7 @@ document.querySelector('#app').innerHTML = `
   <button type="button" class="lamp-toggle" data-mode-toggle aria-label="Switch to light mode" title="Switch to light mode"></button>
 
   ${import.meta.env.DEV && project.draft ? '<p class="draft-banner">Draft preview: only you can see this page. Post it from the admin when it’s ready.</p>' : ''}
-  <main class="page tone-${project.tone}">
-    <section class="hero">
-      <p class="script"${edit('script')}>${project.script ?? 'Case study'}</p>
-      <p class="kicker">${number ? `<span>(${number})</span> ` : ''}<span${edit('kicker')}>${project.kicker}</span></p>
-      ${title}
-      <p class="lede"${edit('tagline')}>${project.tagline}</p>
-    </section>
-
-    <section class="tldr" aria-labelledby="tldr-label">
-      <p class="tldr__label" id="tldr-label">TL;DR</p>
-      <p${edit('tldr')}>${project.tldr}</p>
-    </section>
-    ${project.crossLink ? `<a class="cross-link" href="${home}${project.crossLink.href}"><span${edit('crossLink.label')}>${project.crossLink.label}</span> <span aria-hidden="true">&rarr;</span></a>` : ''}
-
-    ${outcome}
-
-    <div class="ticket">
-      <dl class="ticket__main">${meta}</dl>
-      <div class="ticket__stub">${number ? `<span>Project</span><strong>${number}</strong>` : '<span>Hello</span><strong>✦</strong>'}</div>
-    </div>
-
-    ${jump}
-    ${embed || tour || shot}
-    ${comingSoon}
-    ${sections}
-    ${links ? `<section class="poster"><p>${project.linksLabel ?? 'Take a look for yourself'}</p>${links}</section>` : ''}
-
-    <a class="next ticket" href="${projectUrl(nextSlug)}">
-      <div class="ticket__main"><p class="kicker">${number ? 'Next project' : 'See my work'}</p><h3>${next.title}</h3></div>
-      <div class="ticket__stub"><span>Next</span><strong>&rarr;</strong></div>
-    </a>
-  </main>
+  <main class="page page--sidebar tone-${project.tone}">${layout}</main>
 `
 
 initThemeToggle(document.querySelector('[data-mode-toggle]'))
@@ -329,4 +335,19 @@ if (!('IntersectionObserver' in window)) {
   }, { threshold: 0.35 })
   const autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches
   lazyVideos.forEach((v) => { loader.observe(v); if (autoplay) player.observe(v) })
+}
+
+// Sidebar: highlight the section you're reading in the contents list
+const tocLinks = [...document.querySelectorAll('.toc a')]
+if (tocLinks.length && 'IntersectionObserver' in window) {
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return
+      tocLinks.forEach((a) => {
+        if (a.hash === `#${target.id}`) a.setAttribute('aria-current', 'true')
+        else a.removeAttribute('aria-current')
+      })
+    })
+  }, { rootMargin: '-25% 0px -65% 0px' })
+  document.querySelectorAll('.block').forEach((section) => spy.observe(section))
 }

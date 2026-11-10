@@ -1,11 +1,11 @@
 {
   "order": [
-    "ux-audit",
+    "aldente",
     "ouro",
-    "hyperdrive",
-    "brewing",
+    "ux-audit",
     "typeface",
-    "aldente"
+    "hyperdrive",
+    "brewing"
   ],
   "projects": {
     "ouro": {
@@ -36,6 +36,11 @@
       "image": {
         "src": "assets/projects/ouro-home.webp",
         "alt": "The Ouro Room homepage: upcoming events as poster cards on a starry black background"
+      },
+      "cover": {
+        "src": "assets/ouro/ouro-logo-record.png",
+        "alt": "Ouro Music Collective record logo",
+        "bg": "#fff4f8"
       },
       "logo": {
         "src": "assets/ouro/ouro-logo-record.png",

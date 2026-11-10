@@ -99,9 +99,8 @@ a { color: inherit; }
   padding: 5px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
   box-shadow: 0 10px 30px rgb(0 0 0 / 16%);
-  backdrop-filter: blur(12px);
   scrollbar-width: none;
 }
 
@@ -670,14 +669,42 @@ main {
   transition: transform 220ms ease;
 }
 
+/* A logo as the whole cover (`cover` in projects.json), tilted like a sticker */
 .project-card__cover .project-card__cover-logo {
-  width: min(44%, 220px);
+  width: min(76%, 360px);
   height: auto;
-  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 25%));
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 18%));
   transform: rotate(-4deg);
 }
 
-/* Little "coming soon" sticker on unfinished projects (and a dashed "draft" one in local previews) */
+.project-card__link:hover .project-card__cover .project-card__cover-logo { transform: rotate(-4deg) scale(1.04); }
+
+/* "Coming soon" tape strapped across the cover of unfinished projects */
+.project-card__tape {
+  position: absolute;
+  top: 15%;
+  left: -20%;
+  display: flex;
+  width: 140%;
+  gap: 0.7em;
+  justify-content: center;
+  padding: 0.38em 0 0.3em;
+  border-block: 2px solid #1d1a16;
+  color: #1d1a16;
+  background: #f3cd5b;
+  box-shadow: 0 5px 0 rgb(29 26 22 / 28%);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+/* Dashed "draft" sticker, only seen in local previews */
 .project-card__sticker {
   position: absolute;
   top: 12px;
@@ -960,6 +987,7 @@ main {
   .project-card__cover-text { font-size: 1.05rem; }
   .project-card__number { font-size: 2.8rem; }
   .project-card__sticker { top: 6px; right: 6px; padding: 3px 6px; font-size: 0.5rem; }
+  .project-card__tape { top: 12%; font-size: 0.78rem; border-block-width: 1.5px; box-shadow: 0 3px 0 rgb(29 26 22 / 28%); }
   .project-card__logo { top: 6px; left: 6px; width: 34px; padding: 3px; border-radius: 9px; }
   .project-card__logo img { border-radius: 6px; }
   .project-card__arrow { display: none; }

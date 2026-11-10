@@ -1,0 +1,43 @@
+{
+  "themes": [
+    {
+      "name": "Vintage paper",
+      "note": "Old passports and typewritten letters: cream stock, sepia ink, and serif type.",
+      "look": "paper",
+      "mode": "light",
+      "dots": true,
+      "dark": {
+        "bg": "#27211b",
+        "fg": "#efe4cc",
+        "muted": "#b5a68b",
+        "tomato": "#dc8b72",
+        "mustard": "#d3b06a",
+        "teal": "#94b5a4"
+      },
+      "light": {
+        "bg": "#efe5cf",
+        "fg": "#2b2118",
+        "muted": "#66584a",
+        "tomato": "#9a3324",
+        "mustard": "#735414",
+        "teal": "#355d52"
+      },
+      "tones": {
+        "tomato": "#d6957c",
+        "mustard": "#d8b775",
+        "teal": "#a3bfae"
+      },
+      "fonts": {
+        "name": "Ledger",
+        "heading": "'DM Serif Display', Georgia, serif",
+        "body": "'Lora', Georgia, serif",
+        "accent": "'DM Serif Display', Georgia, serif",
+        "display": "'Special Elite', 'Courier New', monospace",
+        "tracking": "-0.01em",
+        "scale": 0.94,
+        "weight": 400,
+        "google": "family=DM+Serif+Display:ital@0;1&family=Lora:wght@400..700&family=Special+Elite"
+      }
+    }
+  ]
+}

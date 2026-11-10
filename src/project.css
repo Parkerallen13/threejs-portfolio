@@ -1,4 +1,5 @@
-/* Project pages: the retro case-study look (spec cards, halftone, poster panels) */
+/* Project pages: tokens and the content blocks inside each section. The page layouts themselves
+   (Overview, Article, Sidebar) live in layouts.css. */
 
 :root {
   --bg: #1d1a16;
@@ -139,79 +140,8 @@ h1 {
 .title-logo { text-shadow: none; }
 .title-logo img { display: block; width: min(100%, 440px); height: auto; }
 
-/* ---------- TL;DR ---------- */
+/* ---------- Reading progress ---------- */
 
-.tldr {
-  padding: 1rem 1.2rem 1.1rem;
-  border-left: 6px solid var(--tone);
-  background: var(--card);
-}
-.tldr__label {
-  margin-bottom: 0.35rem;
-  color: var(--tone-text);
-  font: 700 0.72rem/1.4 var(--mono);
-  letter-spacing: 0.15em;
-}
-.tldr p:last-child { font-size: 1.1rem; line-height: 1.65; max-width: 62ch; }
-
-/* ---------- Outcome ---------- */
-
-.outcome {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 4px 20px;
-  align-items: center;
-  padding: 1rem 1.3rem;
-  border: 3px solid var(--line);
-  background: var(--tone);
-  color: var(--ink);
-  box-shadow: 6px 6px 0 var(--line);
-}
-.outcome__label {
-  grid-column: 1 / -1;
-  font: 700 0.72rem/1.4 var(--mono);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-.outcome__value {
-  font-family: var(--display);
-  font-size: calc(clamp(2rem, 6vw, 3.2rem) * var(--heading-scale, 1));
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.outcome__text { max-width: 52ch; font-size: 1.02rem; line-height: 1.55; }
-
-@media (max-width: 600px) {
-  .outcome { grid-template-columns: 1fr; }
-}
-
-/* ---------- Jump links + reading progress ---------- */
-
-.jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-.jump span {
-  margin-right: 4px;
-  color: var(--tone-text);
-  font: 700 0.72rem/1.4 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.jump a {
-  padding: 6px 12px;
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 150ms ease, color 150ms ease;
-}
-.jump a:hover,
-.jump a:focus-visible { color: var(--ink); background: var(--tone); }
 .block { scroll-margin-top: 90px; }
 
 /* Sits just under the top bar on the page background, in a text-safe accent (theme.js checks it
@@ -263,43 +193,6 @@ h1 {
   outline: none;
 }
 
-/* ---------- Ticket ---------- */
-
-.ticket {
-  display: flex;
-  border: 3px solid var(--line);
-  background: var(--card);
-  box-shadow: 6px 6px 0 var(--line);
-  text-decoration: none;
-}
-.ticket__main {
-  flex: 1;
-  padding: 1rem 1.3rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.7rem 1.4rem;
-}
-/* Big, scannable facts: the first thing a skimming reader takes in */
-.ticket dt { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tone-text); font-weight: 700; }
-.ticket dd { font-family: var(--display); text-transform: uppercase; font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.1; margin-top: 0.25rem; }
-.ticket__stub {
-  width: 96px;
-  flex-shrink: 0;
-  background: var(--tone);
-  color: var(--ink);
-  border-left: 3px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.2rem;
-  text-transform: uppercase;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-.ticket__stub strong { font-family: var(--display); font-weight: 400; font-size: 2rem; letter-spacing: 0; }
-
 /* ---------- Screenshot ---------- */
 
 .shot {
@@ -309,18 +202,6 @@ h1 {
 }
 .shot { position: relative; }
 .shot img { display: block; width: 100%; height: auto; }
-.shot__logo {
-  position: absolute;
-  right: -14px;
-  bottom: -22px;
-  width: clamp(88px, 18vw, 132px);
-  padding: 6px;
-  border: 3px solid var(--line);
-  background: var(--logo-bg, #fff);
-  box-shadow: 5px 5px 0 var(--line);
-  transform: rotate(4deg);
-}
-.shot__logo img { border-radius: 6px; }
 
 .visually-hidden {
   position: absolute;
@@ -694,14 +575,6 @@ h1 {
 }
 .compare > p { margin-top: 0.9rem; }
 
-.coming-soon strong {
-  font-family: var(--display);
-  font-size: clamp(2.6rem, 10vw, 5rem);
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
 .stars { list-style: none; display: grid; gap: 0.8rem; margin-top: 0.9rem; }
 .stars li {
   position: relative;
@@ -717,47 +590,6 @@ h1 {
   color: var(--tone-text);
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 14px;
-}
-.gallery a { display: block; border: 3px solid var(--line); box-shadow: 4px 4px 0 var(--line); }
-.gallery a:nth-child(odd) { transform: rotate(-1deg); }
-.gallery a:nth-child(even) { transform: rotate(1deg); }
-.gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-
-/* ---------- Poster ---------- */
-
-.poster {
-  background: var(--tone-mustard);
-  color: var(--ink);
-  border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--line);
-  padding: 1.5rem;
-  display: grid;
-  gap: 0.8rem;
-}
-.poster p { font-family: var(--mono); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
-.poster__link {
-  font-family: var(--display);
-  text-transform: uppercase;
-  font-size: clamp(1.1rem, 4vw, 1.6rem);
-  text-decoration: none;
-  border-top: 3px solid var(--ink);
-  padding-top: 0.6rem;
-  overflow-wrap: anywhere;
-}
-.poster__link:hover { color: var(--ink); text-decoration: underline; }
-
-/* ---------- Next ---------- */
-
-.next { transition: transform 0.15s ease; }
-.next:hover { transform: translate(-3px, -3px) rotate(-0.6deg); }
-.next .ticket__main { display: block; }
-.next h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.8rem; margin-top: 0.3rem; }
-.next .kicker { margin-top: 0; }
-
 /* Phones: smaller titles, facts, and media so each screen holds a full idea */
 @media (max-width: 600px) {
   .brand { display: none; }
@@ -766,15 +598,6 @@ h1 {
   h1 { font-size: calc(clamp(2.4rem, 12vw, 3.2rem) * var(--heading-scale)); text-shadow: 3px 3px 0 var(--tone); }
   .title-logo img { width: min(100%, 260px); }
   .lede { font-size: 1rem; }
-  .tldr { padding: 0.8rem 1rem; }
-  .tldr p:last-child { font-size: 0.98rem; }
-  .outcome { padding: 0.8rem 1rem; }
-  .ticket__main { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.8rem 1rem; gap: 0.6rem 1rem; }
-  .ticket dt { font-size: 0.66rem; }
-  .ticket dd { font-size: 1.05rem; }
-  .ticket__stub { width: 60px; }
-  .ticket__stub strong { font-size: 1.5rem; }
-  .jump a { padding: 5px 10px; font-size: 0.78rem; }
   .block h2 { font-size: 1.25rem; }
   .block p,
   .stars li { font-size: 0.98rem; }
@@ -786,8 +609,6 @@ h1 {
   .findings { font-size: 0.86rem; }
   .findings td { padding: 10px 12px; }
   .embed__bar a { font-size: 0.65rem; }
-  .poster__link { font-size: 1.05rem; }
-  .next h3 { font-size: 1.3rem; }
 }
 
 /* Local draft preview notice (dev server only) */

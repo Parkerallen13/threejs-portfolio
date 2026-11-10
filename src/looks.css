@@ -1,0 +1,79 @@
+/* The theme's `look` (data-look on <html>, set by theme.js from src/data/theme.json): the Designer ID
+   badge, homepage layout, project cards, and corner/shadow style. Colors and fonts come from the
+   theme itself. A theme without a look keeps the stylesheets' defaults. */
+
+:root { --radius: 8px; --shadow: none; }
+[data-look='paper'] { --radius: 2px; --shadow: 0 1px 0 rgb(60 40 20 / 10%), 0 10px 24px rgb(60 40 20 / 13%); }
+
+/* Single-weight display faces stay crisp instead of getting a smeared fake bold */
+[data-look='paper'] { font-synthesis-weight: none; }
+
+/* ---------- Vintage paper: a passport page ---------- */
+
+[data-look='paper'] .portrait {
+  border: 4px double rgb(90 60 30 / 45%);
+  border-radius: 4px;
+  color: #2b2118;
+  background:
+    repeating-linear-gradient(135deg, rgb(120 90 50 / 5%) 0 1px, transparent 1px 7px),
+    #f6eedb;
+  box-shadow: var(--shadow);
+}
+
+[data-look='paper'] .portrait__title {
+  border-bottom: 3px double #6b2a1e;
+  color: #6b2a1e;
+  font-family: var(--font-heading);
+  text-transform: none;
+}
+
+[data-look='paper'] .portrait__slot { border-radius: 2px; background: var(--bg); }
+[data-look='paper'] .portrait__fields dt { font-family: var(--font-display); letter-spacing: 0.06em; }
+
+/* "About me →" inked on like a passport entry stamp */
+[data-look='paper'] .portrait__stamp,
+[data-look='paper'] .project-card__tape {
+  width: auto;
+  padding: 0.35em 0.75em 0.3em;
+  border: 3px solid #9a3324;
+  border-radius: 6px;
+  outline: 1.5px solid #9a3324;
+  outline-offset: 3px;
+  color: #9a3324;
+  background: rgb(250 243 228 / 60%);
+  box-shadow: none;
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Coming soon as a rubber stamp instead of tape: one word, struck at an angle */
+[data-look='paper'] .project-card__tape {
+  top: 14%;
+  right: 9%;
+  left: auto;
+  display: block;
+  font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+  transform: rotate(-11deg);
+}
+
+[data-look='paper'] .project-card__tape span:not(:first-child) { display: none; }
+
+/* Covers as photo prints with a cream border */
+[data-look='paper'] .project-card__cover {
+  border: 8px solid #f8f1df;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+[data-look='paper'] .eyebrow { font-family: var(--font-display); letter-spacing: 0.06em; }
+
+/* ---------- Homepage layout (wider screens; phones keep one simple column) ---------- */
+
+@media (min-width: 641px) {
+  /* Vintage paper: the passport first, then the introduction; projects as two big prints a row */
+  [data-look='paper'] .intro { grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr); }
+  [data-look='paper'] .portrait { order: -1; justify-self: start; transform: rotate(-1.4deg); }
+  [data-look='paper'] .portrait:hover { transform: rotate(1deg); }
+  [data-look='paper'] .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
