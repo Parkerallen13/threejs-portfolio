@@ -114,6 +114,196 @@
     "credit": "Designed and built by Parker Allen",
     "email": "parker.allen-1@colorado.edu"
   },
+  "services": {
+    "eyebrow": "Holiday promo graphics · For local businesses",
+    "title": "New Year Rush Pack",
+    "role": "Five Instagram posts, a story template and a counter flyer, made for your business and delivered in 48 hours.",
+    "copy": "I'm Parker, a designer finishing my Creative Technology and Design degree at CU Boulder. I've made Instagram posts and posters for Hyperloop at CU Boulder and Kappa Theta Pi. This January I'm making promo packs for a few local businesses, to help bring people in during one of the quietest months of the year.",
+    "guarantee": "If you don't love the first draft, you don't pay.",
+    "cta": "Claim a spot",
+    "secondary": "See what's included",
+    "price": 125,
+    "spots": 4,
+    "booked": 0,
+    "lastOrder": "12-29",
+    "ticket": {
+      "title": "Claim ticket",
+      "number": "Jan 2027",
+      "fields": [
+        {
+          "label": "Includes",
+          "value": "5 posts, 1 story, 1 flyer"
+        },
+        {
+          "label": "Ready in",
+          "value": "48 hours"
+        },
+        {
+          "label": "Price",
+          "value": "$125"
+        }
+      ],
+      "stamp": "4 spots only"
+    },
+    "pack": {
+      "eyebrow": "The pack",
+      "title": "Everything in the pack.",
+      "copy": "Finished files you can post the same day, plus a plan for when to post them.",
+      "items": [
+        {
+          "name": "5 custom Instagram posts",
+          "detail": "Your logo, photos and January offer, sized for the feed",
+          "value": 150
+        },
+        {
+          "name": "1 story template",
+          "detail": "For countdowns, reminders and “this week only” posts",
+          "value": 40
+        },
+        {
+          "name": "1 printable counter flyer",
+          "detail": "Print-ready for your register, window or tables",
+          "value": 45
+        },
+        {
+          "name": "Posting schedule",
+          "detail": "What to post on which day, all January",
+          "value": 30,
+          "bonus": true
+        },
+        {
+          "name": "Captions written for you",
+          "detail": "One for every post, ready to paste",
+          "value": 40,
+          "bonus": true
+        },
+        {
+          "name": "One free round of edits",
+          "detail": "Wording, colors or photos, after the first draft",
+          "value": 25,
+          "bonus": true
+        }
+      ],
+      "schedule": {
+        "title": "January",
+        "note": "An example schedule for a café. Yours is built around your offer and your busiest days.",
+        "days": [
+          {
+            "date": "2027-01-04",
+            "what": "Post 1",
+            "detail": "Announce your January offer"
+          },
+          {
+            "date": "2027-01-06",
+            "what": "Post 2",
+            "detail": "The offer up close"
+          },
+          {
+            "date": "2027-01-08",
+            "what": "Story",
+            "detail": "“This weekend only” reminder"
+          },
+          {
+            "date": "2027-01-11",
+            "what": "Post 3",
+            "detail": "Behind the counter: meet the team"
+          },
+          {
+            "date": "2027-01-14",
+            "what": "Post 4",
+            "detail": "A customer favorite"
+          },
+          {
+            "date": "2027-01-20",
+            "what": "Post 5",
+            "detail": "Last call before the offer ends"
+          }
+        ],
+        "flyer": "Flyer at the register all month"
+      }
+    },
+    "examples": {
+      "eyebrow": "My work",
+      "title": "Posts I've designed.",
+      "copy": "Instagram posts and posters I made on the marketing teams at Hyperloop at CU Boulder and Kappa Theta Pi. Click any of them to see it full size."
+    },
+    "steps": {
+      "eyebrow": "Process",
+      "title": "How it works.",
+      "items": [
+        {
+          "when": "Today",
+          "title": "Claim your spot",
+          "text": "Tell me about your business and the offer you want to run. Send your logo and a few photos, or I'll work from your Instagram."
+        },
+        {
+          "when": "Within 48 hours",
+          "title": "Get your first draft",
+          "text": "All five posts, the story template, the flyer, captions and schedule. Want changes? One round of edits is included."
+        },
+        {
+          "when": "In January",
+          "title": "Post and print",
+          "text": "Post on the days the schedule says, use the story template for reminders, and put the flyer by the register."
+        }
+      ]
+    },
+    "promise": {
+      "title": "My promise",
+      "text": [
+        "If the first draft isn't right for your business, tell me, and you won't owe me anything.",
+        "Pay by Venmo or Square: the full $125 up front, or half now and half when you approve the final files."
+      ],
+      "signature": "Parker"
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "What owners usually ask.",
+      "items": [
+        {
+          "q": "What do I need to send you?",
+          "a": "Your logo, a few photos of your place or products, and the offer you want to run. No photos handy? I can work from your Instagram or Google listing."
+        },
+        {
+          "q": "What files do I get?",
+          "a": "Five posts sized 1080 × 1350 for the Instagram feed, a 1080 × 1920 story template, and the counter flyer as a print-ready PDF. Captions and the schedule come in one simple doc."
+        },
+        {
+          "q": "Do you post them for me?",
+          "a": "You post them from your own account. The schedule says what goes up on which day, and every post has its caption ready to paste."
+        },
+        {
+          "q": "Why only 4 spots?",
+          "a": "I make every pack by hand for one business. Keeping it to four this month is how I can promise 48 hours."
+        },
+        {
+          "q": "What if I don't like it?",
+          "a": "If you don't love the first draft, you don't pay. If you like it but want tweaks, one round of edits is included."
+        },
+        {
+          "q": "When is the last day to order?",
+          "a": "December 29. That leaves 48 hours to deliver before December 31, so you can start posting on January 1."
+        },
+        {
+          "q": "How do I pay?",
+          "a": "Venmo or Square. Pay the full $125 up front, or half now and half when you approve the final files."
+        },
+        {
+          "q": "Can I get more after January?",
+          "a": "Yes. Message me about a pack for February or for your next promotion."
+        }
+      ]
+    },
+    "book": {
+      "eyebrow": "Book",
+      "title": "Claim your spot.",
+      "copy": "Fill this in and send it to me. I'll confirm your spot and get started on your first draft.",
+      "instagram": {
+        "label": "@designbyparkerallen",
+        "href": "https://www.instagram.com/designbyparkerallen/"
+      }
+    }
+  },
   "backdrop": [
     {
       "drawing": "02-botanical-linework.webp",
