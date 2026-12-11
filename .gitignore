@@ -9,3 +9,4 @@ src/assets/drawings/originals/
 
 # Local admin undo history
 .admin-history.json
+.claude/
