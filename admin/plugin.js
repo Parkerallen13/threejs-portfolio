@@ -53,7 +53,7 @@ function projectPage(slug) {
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Parker Allen" />
-    <meta property="og:image" content="https://parkerallen13.github.io/threejs-portfolio/og/home.jpg" />
+    <meta property="og:image" content="https://parkerallensportfolio.com/og/home.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body data-project="${slug}">

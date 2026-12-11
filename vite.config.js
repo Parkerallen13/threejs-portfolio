@@ -36,8 +36,8 @@ export default defineConfig(({ command, mode }) => {
   // The admin login lives in .env.local (see admin/set-password.mjs); only the dev server reads it
   const env = loadEnv(mode, root, 'ADMIN_')
   return {
-    // GitHub Pages serves this repo at /threejs-portfolio/
-    base: command === 'build' ? '/threejs-portfolio/' : '/',
+    // GitHub Pages serves this repo at the custom domain parkerallensportfolio.com
+    base: '/',
     plugins: [themeMode(), contentAssets(), adminPlugin({ user: env.ADMIN_USER, passwordHash: env.ADMIN_PASSWORD_HASH })],
     build: {
       rollupOptions: {
