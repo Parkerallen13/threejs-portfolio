@@ -324,7 +324,12 @@
   list-style: none;
 }
 
+.steps--five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .steps--five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.steps + .rush-lede { margin-top: 28px; }
+
 .step { padding-top: 16px; border-top: 1px solid var(--line); }
+.step b { color: var(--fg); }
 
 .step__when {
   margin: 0 0 10px;
@@ -619,6 +624,7 @@
 .bundle { display: flex; flex-direction: column; padding: 24px 24px 22px; font-family: var(--font-mono); }
 .bundle--featured { rotate: -0.8deg; }
 .bundle__name { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 3px double var(--fg); font-family: var(--font-heading); font-size: calc(1.35rem * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); }
+.bundle__sub { margin: 0 0 10px; color: var(--muted); font-family: var(--font-body); font-size: 0.9rem; line-height: 1.45; }
 .bundle ul { flex: 1; margin: 0 0 18px; padding: 0; list-style: none; }
 .bundle li { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 0.95rem; }
 .bundle__price { margin: 0 0 14px; font-family: var(--font-heading); font-size: calc(2rem * var(--heading-scale)); font-weight: var(--heading-weight); }
@@ -632,6 +638,7 @@
 .menu__ex .menu__thumb { display: block; }
 .menu__more { position: absolute; right: -8px; bottom: -6px; padding: 0 6px; border-radius: 999px; background: var(--tomato); color: #f6eedb; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.5; pointer-events: none; }
 .hello { padding-top: clamp(64px, 9vw, 112px); padding-bottom: clamp(24px, 4vw, 48px); }
+.free-badge { display: inline-block; margin: 18px 0 10px; padding: 0.35em 1em; border-radius: 999px; background: var(--tomato); color: var(--bg); font-family: var(--font-heading); font-size: calc(1.15rem * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); line-height: 1.2; }
 .hello h1 { margin: 10px 0 0; font-family: var(--font-heading); font-size: calc(clamp(2.4rem, 5vw, 3.8rem) * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); line-height: 1; }
 .help { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(18px, 3vw, 32px); }
 .help__card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 24px; }
