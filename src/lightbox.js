@@ -4,7 +4,7 @@ import './lightbox.css'
 // a bare image in a new tab. ← and → step through the rest of that gallery, Esc or a click
 // outside closes it. The links still work as plain links: ⌘/Ctrl-click opens a new tab, and
 // edit mode, which uses those clicks itself, is left alone.
-const LINKS = '.artwork-card a, .post a, .case-gallery__item a'
+const LINKS = '.artwork-card a, .post a, .case-gallery__item a, .menu__ex a, .work__item a'
 
 export function initLightbox() {
   const dialog = document.createElement('dialog')

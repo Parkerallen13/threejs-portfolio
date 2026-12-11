@@ -99,16 +99,39 @@ const BLOCKS = {
         </tbody>
       </table>
     </div>`,
-  // Only shows once a font file is set (`font`, e.g. "public/fonts/my-type.woff2")
+  // Only shows once a font file is set (`font`, e.g. "public/fonts/my-type.woff2"). `samples` are
+  // optional buttons ({ label, text }) that fill the box with a phrase to start from.
   typeTester: (s, p) => `
     ${body(s, p)}
     <div class="type-tester">
-      <label class="type-tester__controls">
-        <span>Size</span>
-        <input type="range" min="24" max="160" value="72" data-tester-size />
-      </label>
-      <p class="type-tester__preview" contenteditable="plaintext-only" spellcheck="false" aria-label="Type to try the typeface" data-tester>${s.sample}</p>
+      <div class="type-tester__controls">
+        ${s.samples?.length ? `<div class="type-tester__samples" role="group" aria-label="Try a phrase">
+          ${s.samples.map((sample) => `<button type="button" data-sample="${sample.text}">${sample.label}</button>`).join('')}
+        </div>` : ''}
+        <label class="type-tester__size">
+          <span>Size</span>
+          <input type="range" min="24" max="160" value="72" data-tester-size />
+          <output data-tester-readout>72px</output>
+        </label>
+      </div>
+      <p class="type-tester__preview in-typeface" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Type to try the typeface" data-placeholder="Type something" data-tester>${s.sample}</p>
     </div>`,
+  // A typeface's traits, each shown with a big letter in the font over its guide lines (baseline,
+  // x-height, cap height), then every character it has. Needs a type tester's font on the page.
+  traits: (s, p) => `
+    ${body(s, p)}
+    <ul class="traits">
+      ${s.items.map((item, j) => `
+        <li class="trait">
+          <span class="trait__glyph in-typeface" aria-hidden="true">${item.glyph}<i class="trait__guide trait__guide--cap"></i><i class="trait__guide"></i></span>
+          <h3 class="trait__title"${edit(`${p}.items.${j}.title`)}>${item.title}</h3>
+          <p${edit(`${p}.items.${j}.body`)}>${item.body}</p>
+        </li>`).join('')}
+    </ul>
+    <p class="traits__legend">Dashed lines: cap height, x-height and baseline.</p>
+    ${s.characters ? `
+      <p class="label"${edit(`${p}.charactersLabel`)}>${s.charactersLabel ?? 'Every character'}</p>
+      <p class="charset in-typeface" aria-label="${s.charactersLabel ?? 'Every character'}">${s.characters}</p>` : ''}`,
   dropdowns: (s, p) => `
     ${body(s, p)}
     <div class="dropdowns">
@@ -132,9 +155,10 @@ const BLOCKS = {
         </figure>`).join('')}
     </div>` : ''}
     ${s.figures ? `<div class="case-gallery">${s.figures.map((f, j) => figure(f, `${p}.figures.${j}`)).join('')}</div>` : ''}`,
+  // `wide: true` shows each image whole, one per row, for wide renders and layouts that a crop would cut off
   gallery: (s, p) => `
-    ${body(s, p)}
-    <div class="case-gallery">${s.figures.map((f, j) => figure(f, `${p}.figures.${j}`)).join('')}</div>`,
+    ${body(s, p)}${list(s, p)}
+    <div class="case-gallery${s.wide ? ' case-gallery--wide' : ''}">${s.figures.map((f, j) => figure(f, `${p}.figures.${j}`)).join('')}</div>`,
   compare: (s, p) => `
     ${body(s, p)}
     ${s.pairs.map((pair, j) => `
@@ -152,10 +176,13 @@ const BLOCKS = {
     <a class="live-preview__link" href="${s.href}" target="_blank" rel="noopener noreferrer"><span${edit(`${p}.label`)}>${s.label}</span> &rarr;<span class="visually-hidden"> (opens in a new tab)</span></a>`,
 }
 
-// Sections that have something to show (a type tester waits for its font file)
+// The project's own typeface, if it has one: the font file its type tester uses
+const typeFont = project.sections.find((s) => s.type === 'typeTester')?.font
+
+// Sections that have something to show (a type tester and traits wait for the font file)
 const shown = project.sections
   .map((s, i) => ({ s, i, id: `section-${i}` }))
-  .filter(({ s }) => s.type !== 'typeTester' || s.font)
+  .filter(({ s }) => !['typeTester', 'traits'].includes(s.type) || typeFont)
 
 const sections = shown
   .map(({ s, i, id }) => `
@@ -307,13 +334,33 @@ const showProgress = () => {
 addEventListener('scroll', () => { progressFrame ||= requestAnimationFrame(showProgress) }, { passive: true })
 showProgress()
 
-// Type tester: load the font file and let the slider set the size
+// The typeface, for everything set in it (.in-typeface). It's added before it loads, so that
+// text waits for it rather than flashing in the stand-in font; characters the font doesn't
+// have yet still show in the stand-in.
+if (typeFont && document.querySelector('.in-typeface')) {
+  const face = new FontFace('PortfolioTypeface', `url(${typeFont})`, { display: 'block' })
+  document.fonts.add(face)
+  face.load().catch(() => {})
+}
+
+// Type tester: the slider sets the size, and the sample buttons fill in a phrase
 const tester = document.querySelector('[data-tester]')
 if (tester) {
-  const { font } = project.sections.find((s) => s.type === 'typeTester')
-  const face = new FontFace('PortfolioTypeface', `url(${font})`)
-  face.load().then((loaded) => { document.fonts.add(loaded); tester.style.fontFamily = 'PortfolioTypeface, var(--font-display)' }).catch(() => {})
-  document.querySelector('[data-tester-size]').addEventListener('input', (event) => { tester.style.fontSize = `${event.target.value}px` })
+  const size = document.querySelector('[data-tester-size]')
+  const readout = document.querySelector('[data-tester-readout]')
+  const setSize = () => {
+    tester.style.fontSize = `${size.value}px`
+    readout.textContent = `${size.value}px`
+  }
+  size.addEventListener('input', setSize)
+  // Phones start smaller so a whole phrase fits on screen
+  if (matchMedia('(max-width: 520px)').matches) {
+    size.value = 44
+    setSize()
+  }
+  document.querySelectorAll('[data-sample]').forEach((button) => {
+    button.addEventListener('click', () => { tester.textContent = button.dataset.sample })
+  })
 }
 
 const lazyVideos = document.querySelectorAll('[data-lazy-video]')

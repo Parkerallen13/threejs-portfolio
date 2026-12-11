@@ -4,8 +4,8 @@
     "ouro",
     "ux-audit",
     "typeface",
-    "hyperdrive",
-    "brewing"
+    "brewing",
+    "chess-set"
   ],
   "projects": {
     "ouro": {
@@ -303,153 +303,6 @@
         "text": "since 2024, booking local artists from Boulder, Denver, and across Colorado, with a site the collective now runs themselves."
       }
     },
-    "hyperdrive": {
-      "title": "Hyperdrive",
-      "kicker": "Web App · UX + Front-end",
-      "tone": "mustard",
-      "tagline": "Making a club’s finances and equipment easier to navigate.",
-      "tldr": "Hyperdrive is the internal tool CU Boulder’s Hyperloop team (20+ members) uses to track equipment, inventory, contacts, expenses, and budgets. It was built for function first. I brought a design eye to it: tables that line up, spending you can see at a glance, and a look that matches the Hyperloop brand.",
-      "meta": [
-        [
-          "Type",
-          "Internal web app"
-        ],
-        [
-          "Role",
-          "UI redesign, data visualization, documentation"
-        ],
-        [
-          "Built with",
-          "React, TypeScript + Mantine"
-        ],
-        [
-          "Team",
-          "Hyperloop at CU Boulder · 2024 – 2025"
-        ]
-      ],
-      "image": {
-        "src": "assets/hyperdrive/after-2-home.webp",
-        "alt": "Hyperdrive home screen: Welcome to Hyperdrive over a photo of the tunnel boring machine, with buttons for each part of the tool"
-      },
-      "sections": [
-        {
-          "heading": "The problem",
-          "body": "<p>The team’s spreadsheets moved into Hyperdrive, but the tables were hard to read. Columns drifted out of line across the full width, so a part’s cost could sit under the wrong header, and expanding a row broke the layout. Spending only existed as rows of numbers.</p>"
-        },
-        {
-          "type": "compare",
-          "heading": "Before and after: the spreadsheets",
-          "pairs": [
-            {
-              "title": "Master Equipment List",
-              "before": {
-                "src": "assets/hyperdrive/before-4-MEL-misaligned.webp",
-                "alt": "Before: the equipment table with values drifting out of their columns",
-                "caption": "Columns drift out of line"
-              },
-              "after": {
-                "src": "assets/hyperdrive/after-3-MEL-aligned.webp",
-                "alt": "After: the equipment table with every column aligned under its header and a filter panel on top",
-                "caption": "Every column lines up"
-              },
-              "note": "I gave each column a fixed width so headers and values line up across the whole table. The list also gained a filter panel to search and narrow parts by school year."
-            },
-            {
-              "title": "Opening a part",
-              "before": {
-                "src": "assets/hyperdrive/before-5-MEL-row-expanded.webp",
-                "alt": "Before: expanding a row pushes a blank gray bar through the table",
-                "caption": "Expanding a row breaks the table"
-              },
-              "after": {
-                "src": "assets/hyperdrive/after-5-MEL-row-expanded.webp",
-                "alt": "After: expanding a row shows its purchases nested underneath, still aligned",
-                "caption": "Purchases nest underneath"
-              },
-              "note": "Opening a part now shows its purchases nested right under it, without breaking the rows around it."
-            }
-          ]
-        },
-        {
-          "type": "gallery",
-          "heading": "From rows to a picture: the data visualization",
-          "body": "<p>Expenses are logged one purchase at a time. The budget view turns that same money into a summary anyone on the team can read in seconds: what came in, what went out, and the balance over time.</p>",
-          "figures": [
-            {
-              "src": "assets/hyperdrive/after-9-expenses.webp",
-              "alt": "Expenses: every purchase as a row in a table",
-              "caption": "Expenses: every purchase as a row"
-            },
-            {
-              "src": "assets/hyperdrive/after-7-budget.webp",
-              "alt": "Budget: inflow, outflow, and net balance cards above a weekly line chart",
-              "caption": "Budget: the same money at a glance"
-            }
-          ]
-        },
-        {
-          "heading": "What I did",
-          "list": [
-            "Built visualizations of the club’s spending: summary totals and a chart of inflow, outflow, and balance",
-            "Redesigned the interface for accessibility and readability, using Mantine components",
-            "Fixed the Master Equipment List so its columns line up",
-            "Brought the tool in line with the Hyperloop brand I designed for the club’s marketing",
-            "Wrote documentation on what the tool is for, its features, and how it works"
-          ]
-        },
-        {
-          "heading": "What I learned",
-          "body": "<p>How much small layout fixes, like column widths, change whether people trust a tool, and how to carry one brand from print into software.</p>"
-        }
-      ],
-      "links": [],
-      "crossLink": {
-        "label": "See my social media work for Hyperloop",
-        "href": "#hyperloop"
-      },
-      "category": "ux",
-      "script": "Case study",
-      "tour": {
-        "url": "hyperdrive",
-        "caption": "Screens from the working tool with sample data. Pick a page to look around.",
-        "screens": [
-          {
-            "label": "Home",
-            "src": "assets/hyperdrive/after-2-home.webp",
-            "alt": "Home: Welcome to Hyperdrive, with buttons for the equipment list, inventory, contacts, expenses, budget, and HyperMail"
-          },
-          {
-            "label": "Equipment list",
-            "src": "assets/hyperdrive/after-3-MEL-aligned.webp",
-            "alt": "Master Equipment List: a filter panel above a table whose columns line up"
-          },
-          {
-            "label": "Inventory",
-            "src": "assets/hyperdrive/after-6-inventory.webp",
-            "alt": "Inventory table with part numbers, subteams, quantities, and costs"
-          },
-          {
-            "label": "Budget",
-            "src": "assets/hyperdrive/after-7-budget.webp",
-            "alt": "Budget summary: total inflow, outflow, and net balance above a weekly line chart"
-          },
-          {
-            "label": "Contacts",
-            "src": "assets/hyperdrive/after-8-contacts.webp",
-            "alt": "Contacts table with company, primary contacts, total donated, tier, and status"
-          },
-          {
-            "label": "Expenses",
-            "src": "assets/hyperdrive/after-9-expenses.webp",
-            "alt": "Expenses table with a Create Purchase button and columns for company, card, account, and total cost"
-          }
-        ]
-      },
-      "outcome": {
-        "value": "At a glance",
-        "text": "equipment that lines up column by column, and a budget view that turns rows of purchases into inflow, outflow, and balance."
-      }
-    },
     "ux-audit": {
       "title": "DonorsChoose UX Audit",
       "kicker": "UX Research · Accessibility",
@@ -532,8 +385,8 @@
       "script": "In progress",
       "kicker": "Capstone · UX Research",
       "tone": "tomato",
-      "tagline": "A recipe app with an e-ink hardware extension, still cooking.",
-      "tldr": "In progress, wrapping up April 2027. My capstone team of three is building a recipe-sharing app with an e-ink hardware extension. I lead discovery research: 15 semi-structured interviews with cooking enthusiasts, synthesized through affinity mapping into the problem we’re solving.",
+      "tagline": "A social recipe app with an e-ink cookbook for the kitchen, still cooking.",
+      "tldr": "In progress, wrapping up April 2027. My capstone team of three is building Al Dente, a social recipe app with an e-ink “CookBook” that sits on the counter. I lead UX research, with 15 interviews synthesized through affinity mapping, and I build the iOS app with a teammate.",
       "sticker": "Coming soon",
       "titleLogo": {
         "src": "assets/aldente/logo-wordmark-clear.png"
@@ -545,11 +398,11 @@
         ],
         [
           "Role",
-          "UX research lead"
+          "UX research lead · app development"
         ],
         [
-          "Methods",
-          "15 interviews, affinity mapping, Figma prototypes"
+          "Stack",
+          "Figma · Xcode · Supabase · ESP32 e-ink"
         ],
         [
           "Status",
@@ -559,11 +412,13 @@
       "sections": [
         {
           "heading": "What we’re building",
-          "body": "<p>Al Dente is a recipe app for storing your recipes, with an e-ink hardware extension. After user testing, we’ll evaluate what the community needs and shape the app around it.</p>"
-        },
-        {
-          "heading": "The goal",
-          "body": "<p>Have the app fully functioning on modern tech that keeps it efficient, with our focus on the implementation. Alongside it, we’re creating a mock brand through real beta testing, and documenting the iteration process thoroughly.</p>"
+          "body": "<p>Our pitch: <strong>get together and connect with your community through food.</strong> Al Dente saves recipes from anywhere, shares them with friends, plans dinner parties, and sends the night’s recipes to a calm e-ink screen in the kitchen. It answers four problems we heard over and over:</p>",
+          "list": [
+            "<strong>No room in the kitchen</strong> for a laptop or a propped-up phone",
+            "<strong>Recipes scattered</strong> across screenshots, saves, cards and memory",
+            "<strong>No consistent way to share</strong> them with family and friends",
+            "<strong>Hosting is stressful</strong>, from the menu to who brings what"
+          ]
         },
         {
           "type": "table",
@@ -597,6 +452,63 @@
           ]
         },
         {
+          "heading": "How it works",
+          "body": "<p>The core flow we mapped before building:</p>",
+          "list": [
+            "<strong>Sign up</strong> and set your dietary needs once",
+            "<strong>Save a recipe</strong> from a link, file or photo; AI reads it, you check it, and it lands in My Kitchen with the original photo kept",
+            "<strong>Host a dinner:</strong> pick a theme, invite friends, build the menu and assign dishes, with every guest’s dietary needs in view",
+            "<strong>Join one:</strong> RSVP and claim a dish",
+            "<strong>Cook:</strong> pick recipes and sync them to the e-ink CookBook"
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "Feasibility tests",
+          "body": "<p>Before committing, we tested each risky piece.</p>",
+          "columns": [
+            "Test",
+            "What we learned"
+          ],
+          "rows": [
+            [
+              "Interviews (whole team)",
+              "Almost everyone stores and shares recipes differently, and some don’t save them at all because nothing makes it easy"
+            ],
+            [
+              "Figma mockups (me and a teammate)",
+              "The app comes down to two features, saving and sharing recipes and planning dinner parties, and both need to be one tap away from any screen"
+            ],
+            [
+              "Xcode and GitHub (me and a teammate)",
+              "A shared repo with a Supabase backend lets two of us build the app in parallel"
+            ],
+            [
+              "E-ink prototype (teammate)",
+              "An ESP32 can drive the e-ink screen, but syncing is slow, so the board or the connection may change; it has to be quicker than grabbing a laptop"
+            ]
+          ]
+        },
+        {
+          "heading": "Advisor feedback",
+          "body": "<p>A product manager advising our team pushed us to:</p>",
+          "list": [
+            "Support every way people capture recipes: a photo, typing, even recording a family member telling it",
+            "Get the core working first, then add layers",
+            "Make dietary profiles part of the plan from the start",
+            "Set up real development infrastructure and document as we go"
+          ]
+        },
+        {
+          "heading": "The plan",
+          "list": [
+            "<strong>Week 2:</strong> a working app, website and e-ink device",
+            "<strong>Week 5:</strong> beta testing, an enclosed CookBook and larger-scale testing",
+            "<strong>Week 9:</strong> complete",
+            "<strong>Week 10:</strong> show it at the Expo"
+          ]
+        },
+        {
           "type": "live",
           "heading": "Follow along",
           "body": "<p class=\"note\">The capstone team posts progress on Instagram while the app comes together.</p>",
@@ -605,7 +517,7 @@
         },
         {
           "heading": "What I learned",
-          "body": "<p>How to ask questions without steering people, how a surprise finding can become a team’s first design problem, and how to recruit real participants beyond my own friends.</p>"
+          "body": "<p>How to ask questions without steering people, how a surprise finding can become a team’s first design problem, how to recruit real participants beyond my own friends, and how cheap feasibility tests save a team from committing to the wrong idea.</p>"
         }
       ],
       "links": [],
@@ -654,35 +566,90 @@
       }
     },
     "typeface": {
-      "title": "My Typeface",
-      "script": "Coming soon",
+      "title": "Al Dente Typeface",
       "kicker": "Type Design",
       "tone": "teal",
-      "tagline": "Letterforms I’m drawing from scratch. Coming soon.",
-      "tldr": "Coming soon. I’m drawing a typeface from scratch, and the specimen will live here once it’s finished.",
-      "sticker": "Coming soon",
+      "tagline": "A typeface I drew from scratch, with every letter as one strand of pasta.",
+      "tldr": "A typeface I drew from scratch in Glyphs, with each letter drawn as a single strand of pasta: capitals, lowercase, numbers and punctuation, 81 characters in all. Try it below.",
       "meta": [
         [
           "Type",
           "Typeface"
         ],
         [
+          "Tool",
+          "Glyphs"
+        ],
+        [
           "Status",
-          "Coming soon"
+          "Finished · 81 characters"
+        ],
+        [
+          "Format",
+          "OpenType · 12 KB"
         ]
       ],
-      "comingSoon": true,
       "sections": [
+        {
+          "heading": "Why a pasta font",
+          "body": "<p>The typeface shares its name with Al Dente, my capstone recipe app. <em>Al dente</em> is Italian for “to the tooth”: pasta cooked so it still has a little bite. I wanted the letters to look like the food, so each one is drawn as a single strand of pasta.</p><p>A strand makes a good pen. It’s thin and even, it bends and doubles back without breaking, and its ends curl the way spaghetti does around a fork. Drawing by hand keeps the wobble in, so the type feels homemade, like a recipe card written out for a friend.</p>"
+        },
+        {
+          "type": "traits",
+          "heading": "What makes it Al Dente",
+          "items": [
+            {
+              "glyph": "H",
+              "title": "One strand",
+              "body": "Every letter is a single thin line of even width, and 50 of the 52 are one unbroken stroke; only the i and j lift the pen, for their dots. The H is one line that doubles back on itself, like a bent noodle."
+            },
+            {
+              "glyph": "g",
+              "title": "Curled ends",
+              "body": "Strokes end in small curls instead of flat cuts, like spaghetti twirled around a fork. Look for them on the tail of the g, the foot of the A and the hook of the J. Even the periods and commas are tiny curls."
+            },
+            {
+              "glyph": "ly",
+              "title": "Long and lean",
+              "body": "The lowercase is small, about half as tall as the capitals, while ascenders and descenders run long. The tail of the y drops further below the line than the x stands above it."
+            },
+            {
+              "glyph": "M",
+              "title": "Drawn by hand",
+              "body": "Strokes lean and bow a little instead of running ruler-straight, like the M’s legs, so the letters feel written rather than built."
+            }
+          ],
+          "charactersLabel": "Every character",
+          "characters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 !?&amp;.,:;'\"‘’“”()-–—"
+        },
         {
           "type": "typeTester",
           "heading": "Try the typeface",
-          "body": "<p>Type anything to see it set in the font.</p>",
-          "font": "",
-          "sample": "Bad decisions make good stories."
+          "body": "<p>Click the text and type anything, or start from a phrase.</p>",
+          "font": "public/fonts/al-dente.woff2",
+          "sample": "Bad decisions make good stories.",
+          "samples": [
+            {
+              "label": "Al Dente",
+              "text": "Al Dente"
+            },
+            {
+              "label": "Pasta night",
+              "text": "Spaghetti and meatballs"
+            },
+            {
+              "label": "Every letter",
+              "text": "Sphinx of black quartz judge my vow"
+            },
+            {
+              "label": "Numbers",
+              "text": "Boil 4 quarts of water, 9–11 minutes."
+            }
+          ]
         }
       ],
       "links": [],
-      "coverText": "Experimental type",
+      "coverText": "Al Dente",
       "category": "typography"
     },
     "about": {
@@ -726,7 +693,7 @@
             "<strong>Graphic design:</strong> Posters, social posts, newsletters, merch, and packaging, designed for screen and print. <span class=\"note\">Seen in <a href=\"./#experience\">Marketing</a>, <a href=\"projects/brewing.html\">Bad Decisions Brewing</a>.</span>",
             "<strong>UX research:</strong> Interview guides, affinity mapping, heuristic reviews, and accessibility audits that turn what people say into design decisions. <span class=\"note\">Seen in <a href=\"projects/aldente.html\">Al Dente</a>, <a href=\"projects/ux-audit.html\">DonorsChoose UX Audit</a>.</span>",
             "<strong>Figma &amp; prototyping:</strong> Paper sketches first, then Figma prototypes that change as research findings come in. <span class=\"note\">Seen in <a href=\"projects/aldente.html\">Al Dente</a>.</span>",
-            "<strong>Front-end development:</strong> Responsive, accessible interfaces in HTML, CSS, and JavaScript, with React on team and client sites. <span class=\"note\">Seen in <a href=\"projects/ouro.html\">Ouro Room</a>, <a href=\"projects/hyperdrive.html\">Hyperdrive</a>.</span>"
+            "<strong>Front-end development:</strong> Responsive, accessible interfaces in HTML, CSS, and JavaScript, with React on team and client sites. <span class=\"note\">Seen in <a href=\"projects/ouro.html\">Ouro Room</a>.</span>"
           ]
         },
         {
@@ -803,6 +770,169 @@
         }
       ],
       "titleStyle": "plain"
+    },
+    "chess-set": {
+      "title": "Mid-Century Chess Set",
+      "kicker": "Object Design",
+      "tone": "mustard",
+      "category": "object",
+      "tagline": "Mid-century chairs and lamps turned into 3D-printable chess pieces.",
+      "tldr": "My ATLS 3100 final: two mid-century chess sets, one of chairs and one of lamps, modeled in Blender, 3D printed, and played on a laser-cut board that stores the pieces in its drawer.",
+      "meta": [
+        [
+          "Type",
+          "3D printing · laser cutting"
+        ],
+        [
+          "Tools",
+          "Blender · PrusaSlicer · MakerCase"
+        ],
+        [
+          "Class",
+          "ATLS 3100 final project"
+        ],
+        [
+          "Board",
+          "380 × 380 × 76 mm"
+        ]
+      ],
+      "image": {
+        "src": "assets/chess/board.webp",
+        "alt": "Render of the laser-cut plywood board set up with the chair set: white chairs on one side facing blue chairs on the other"
+      },
+      "outcome": {
+        "value": "2 full sets",
+        "text": "32 chairs and 32 lamps, each piece sized to drop into one square of the same laser-cut board."
+      },
+      "sections": [
+        {
+          "heading": "The idea",
+          "body": "<p>A chess set where every piece is an icon of mid-century design: one set of chairs, and a second set of lamps that looks distinct but clearly belongs to the same era. Rank has to be obvious to the player, so height rises from pawn to king and every piece sits on a plinth.</p><p>Every piece had to meet the same requirements:</p>",
+          "list": [
+            "Its rank is easy to tell at a glance",
+            "Walls at least 1.2 mm and legs at least 2 mm thick, so it prints",
+            "It fits inside one 45 mm board square",
+            "It’s recognizable as the design it’s based on, scaled from real catalog dimensions",
+            "Chair and plinth print together as a single piece"
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "The pieces",
+          "columns": [
+            "Piece",
+            "Chair",
+            "Lamp"
+          ],
+          "rows": [
+            [
+              "King",
+              "Eames Lounge Chair (Charles &amp; Ray Eames, 1956) · 63 mm",
+              "Akari lamp · 66 mm"
+            ],
+            [
+              "Queen",
+              "Egg Chair (Arne Jacobsen, 1958) · 61 mm",
+              "Egg floor lamp · 62 mm"
+            ],
+            [
+              "Bishop",
+              "Tango Lounge Chair · 47 mm",
+              "UFO tripod lamp · 51 mm"
+            ],
+            [
+              "Knight",
+              "Kangaroo Chair (Pierre Jeanneret, c. 1955) · 45 mm",
+              "Eclisse lamp (Vico Magistretti, 1965) · 43 mm"
+            ],
+            [
+              "Rook",
+              "Panton Chair (Verner Panton, 1960) · 38 mm",
+              "Luxo L-1 desk lamp (Jac Jacobsen, 1937) · 39 mm"
+            ],
+            [
+              "Pawn",
+              "Tulip Chair (Eero Saarinen, 1956) · 37 mm",
+              "Tripod drum table lamp · 36 mm"
+            ]
+          ],
+          "body": "<p>Height sets the rank: the chairs rise from a 37 mm pawn to a 63 mm king, the lamps from 36 to 66 mm. Chairs sit on 39.6 mm square plinths and lamps on 36 mm round ones, so both sets fit the same board.</p>"
+        },
+        {
+          "type": "gallery",
+          "wide": true,
+          "heading": "Sketch to model",
+          "body": "<p>I sketched each chair, then modeled every piece in Blender. The lineup kept changing because many designs wouldn’t print at this scale:</p>",
+          "list": [
+            "<strong>Rook:</strong> Tango, then a walnut armchair, then Cesca, and finally Panton",
+            "<strong>Knight:</strong> CH291, then Barcelona, then Up5, and finally Kangaroo",
+            "<strong>Bishop:</strong> Barcelona, then Togo, and finally Tango",
+            "<strong>Lamps:</strong> mushroom and dome lamps kept looking alike, so the king and bishop changed more than once"
+          ],
+          "figures": [
+            {
+              "src": "assets/chess/sketches.webp",
+              "alt": "Hand sketches of the six chairs, front and side views, labeled King, Queen, Bishop, Knight, Rook and Pawn",
+              "caption": "Hand sketches"
+            },
+            {
+              "src": "assets/chess/pieces.webp",
+              "alt": "The final chess pieces in orange, each labeled: Eames, Egg, Tango, Kangaroo, Panton and Tulip chairs on square plinths, then Akari, Egg floor, UFO, Eclisse, desk and tripod drum lamps on round plinths",
+              "caption": "The final pieces, king to pawn"
+            }
+          ]
+        },
+        {
+          "heading": "Blender to the printer",
+          "body": "<p>Getting the models to slice took more fixing than modeling did:</p>",
+          "list": [
+            "<strong>Scale:</strong> Blender stored a 45 mm piece as 0.045 m, and STL files have no units, so PrusaSlicer read it as 0.045 mm. Exporting at scale 1000 fixed it, until a reload applied it twice and made a 92-meter chess set.",
+            "<strong>Mesh repair:</strong> Blender’s 3D Print toolbox found holes, faces under 0.8 mm, loose triangles in the Kangaroo’s frames, a Tulip cushion floating inside its shell and a Flowerpot dome only 0.24 mm thick.",
+            "<strong>A new king:</strong> the Arco’s arched pole was too thin to print, so a Noguchi Akari lamp took its place. It’s solid, still the tallest piece at 66 mm, and the only one that prints without supports.",
+            "<strong>Sturdier pieces:</strong> I thickened the weak spots, like the Egg’s stem from 2.7 to 4.9 mm and the Kangaroo’s frames from 2.2 to 3.4 mm. Scaling the Panton and Tulip up 1.5× made the pawn taller than the knight, so they went back: ranking by height comes first."
+          ]
+        },
+        {
+          "heading": "Reprinting",
+          "body": "<p>The first prints were fragile: the Flowerpot and the Tulip pawn broke while I removed supports. Two full sets per style also needed 40 more pieces, so I fixed the models before reprinting:</p>",
+          "list": [
+            "The chair pawn is 25% wider and 10% taller, with the bowl under the seat filled solid",
+            "Legs and arms on the tripod pawn, UFO and desk lamp went from 3 to 4 mm",
+            "The Kangaroo’s posts and back panel are thicker",
+            "The Flowerpot became an Eclisse, a sphere with a half-shell eyelid on a 9 mm stem, so it no longer looks like every other dome on a stick",
+            "Organic supports, which come off more easily"
+          ]
+        },
+        {
+          "type": "gallery",
+          "wide": true,
+          "heading": "The board",
+          "body": "<p>A finger-jointed plywood case with a drawer, designed in MakerCase and laser cut from 1/4 in birch panels. A sheet of black acrylic slides in under the checker top, so the dark squares show through.</p>",
+          "list": [
+            "Shrunk from 400 to 380 mm to fit the 15¾ in panels, keeping the 45 mm squares",
+            "Holes cut to 41.5 mm, leaving 3.5 mm bridges so the checker top stays one piece instead of 32 loose squares",
+            "The case is 65 mm tall so the drawer holds the pieces lying down",
+            "Tabs run up through every layer to lock the board together before gluing, and a small fit test is cut first"
+          ],
+          "figures": [
+            {
+              "src": "assets/chess/board-drawer.webp",
+              "alt": "Render of the plywood board with its drawer pulled open and the lamp set up for a game, white lamps facing blue lamps",
+              "caption": "The lamp set, drawer open"
+            },
+            {
+              "src": "assets/chess/laser-cut-layout.webp",
+              "alt": "Laser-cut layout: a fit test, five plywood sheets with finger-jointed case and drawer parts and the checker top, and the acrylic insert",
+              "caption": "Laser-cut files: fit test, five plywood sheets, acrylic insert"
+            }
+          ]
+        },
+        {
+          "heading": "What I learned",
+          "body": "<p>Run Blender’s Check All on every piece first, not after it fails in the slicer. And choose distinct silhouettes from the start: many of my lamps were a dome on a stick.</p><p class=\"note\">The images on this page are renders of the final print files.</p>"
+        }
+      ],
+      "links": []
     }
   }
 }

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An example brand style guide by Parker Allen, made for Ouro Room Music Collective: logo, colors, type, graphics and the brand in use." />
+    <title>Brand style guide example — Parker Allen</title>
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  </head>
+  <!-- MOCKUP: an example of a full brand style guide, using Parker's Ouro Room identity -->
+  <body class="guide-page">
+    <a class="rush-back guide-back" href="./services.html">&larr; Back to services</a>
+
+    <header class="g-intro">
+      <p class="g-intro__eyebrow">Example</p>
+      <h1>What a brand style guide looks like</h1>
+      <p>This is a full style guide I made for <b>Ouro Room</b>, a music collective in Boulder. With <b>A new look</b>, you get one like it for your business: your logo, colors and fonts, and examples of how to use them, so everything you make looks like it belongs together.</p>
+      <ol class="g-toc" aria-label="Sections">
+        <li><a href="#g-brand">Brand</a></li>
+        <li><a href="#g-logo">Logo</a></li>
+        <li><a href="#g-color">Color</a></li>
+        <li><a href="#g-type">Type</a></li>
+        <li><a href="#g-graphics">Graphics</a></li>
+        <li><a href="#g-use">In use</a></li>
+        <li><a href="#g-files">Files</a></li>
+      </ol>
+    </header>
+
+    <main id="content" class="guide">
+      <!-- Cover -->
+      <section class="g-cover" aria-label="Cover">
+        <img class="g-cover__mark" src="/src/assets/ouro/ouro-logo-motion.png" alt="OURO wordmark in yellow italic letters with pink and orange motion offsets" />
+        <p class="g-cover__title">Brand style guide</p>
+        <p class="g-cover__meta">Ouro Room Music Collective · 2026 · Designed by Parker Allen</p>
+      </section>
+
+      <!-- 01 Brand -->
+      <section id="g-brand" class="g-sec">
+        <p class="g-num">01</p>
+        <h2>The brand</h2>
+        <div class="g-two">
+          <div>
+            <h3>The name</h3>
+            <p>Ouro comes from the ouroboros, the snake eating its own tail. Music is always changing, and every ending is a new beginning.</p>
+          </div>
+          <div>
+            <h3>The line</h3>
+            <p class="g-tagline">Collective rhythm. Infinite sound.</p>
+          </div>
+        </div>
+        <div class="g-words">
+          <span>Late night</span><span>Sci-fi</span><span>Loud color</span><span>Vinyl</span><span>Community</span>
+        </div>
+      </section>
+
+      <!-- 02 Logo -->
+      <section id="g-logo" class="g-sec">
+        <p class="g-num">02</p>
+        <h2>Logo</h2>
+        <div class="g-two">
+          <figure class="g-logo g-logo--light">
+            <img src="/src/assets/ouro/ouro-logo-record.png" alt="OU·RO Music Collective logo: red italic letters on a pink record-shaped oval" />
+            <figcaption><b>Main logo.</b> Use it first, on posters, merch and the website.</figcaption>
+          </figure>
+          <figure class="g-logo g-logo--dark">
+            <img src="/src/assets/ouro/ouro-logo-motion.png" alt="OURO wordmark in yellow italic letters with pink and orange motion offsets" />
+            <figcaption><b>Wordmark.</b> For dark backgrounds, headers and short spaces.</figcaption>
+          </figure>
+        </div>
+        <div class="g-two g-rules">
+          <div>
+            <h3>Space around it</h3>
+            <div class="g-clear"><img src="/src/assets/ouro/ouro-logo-record.png" alt="" /></div>
+            <p>Leave empty space around the logo at least as tall as the letter O. Nothing else goes inside it.</p>
+          </div>
+          <div>
+            <h3>Smallest size</h3>
+            <div class="g-min">
+              <img src="/src/assets/ouro/ouro-logo-record.png" alt="" style="width: 120px" />
+              <span>120 px on screens<br />1 inch in print</span>
+            </div>
+            <p>Smaller than this, the words "Music Collective" get hard to read.</p>
+          </div>
+        </div>
+        <h3 class="g-h3">Don't</h3>
+        <ul class="g-donts">
+          <li><span class="g-dont g-dont--stretch"><img src="/src/assets/ouro/ouro-logo-record.png" alt="" /></span>Stretch or squash it</li>
+          <li><span class="g-dont g-dont--recolor"><img src="/src/assets/ouro/ouro-logo-record.png" alt="" /></span>Use colors outside the palette</li>
+          <li><span class="g-dont g-dont--rotate"><img src="/src/assets/ouro/ouro-logo-record.png" alt="" /></span>Tilt it</li>
+          <li><span class="g-dont g-dont--busy"><img src="/src/assets/ouro/ouro-logo-record.png" alt="" /></span>Put it on a busy photo</li>
+        </ul>
+      </section>
+
+      <!-- 03 Color -->
+      <section id="g-color" class="g-sec">
+        <p class="g-num">03</p>
+        <h2>Color</h2>
+        <p class="g-lede">Black and white do most of the work. Each kind of content gets one neon color, so people know what they're looking at before they read it.</p>
+        <ul class="g-swatches" data-swatches></ul>
+        <h3 class="g-h3">Color tells you what it is</h3>
+        <div class="g-tags">
+          <span style="--c: #E8FF3E">Event</span><span style="--c: #FF2E88">Artist</span><span style="--c: #00E5FF">Mix</span><span style="--c: #FF5C1C">Gallery</span>
+        </div>
+      </section>
+
+      <!-- 04 Type -->
+      <section id="g-type" class="g-sec">
+        <p class="g-num">04</p>
+        <h2>Type</h2>
+        <div class="g-type">
+          <div class="g-type__row">
+            <p class="g-type__name">Orbitron · Headlines</p>
+            <p class="g-type__sample g-orbitron">Collective Rhythm</p>
+            <p class="g-type__note">Wide and futuristic. Short headlines only, in capitals or title case.</p>
+          </div>
+          <div class="g-type__row">
+            <p class="g-type__name">Outfit · Body text</p>
+            <p class="g-type__sample g-outfit">A night of deep house and disco on the Hill. Doors at 9, all ages until 11.</p>
+            <p class="g-type__note">Easy to read at small sizes. Use it for anything longer than a line.</p>
+          </div>
+          <div class="g-type__row">
+            <p class="g-type__name">Source Code Pro · Details</p>
+            <p class="g-type__sample g-code">SAT, NOV 14 · 9 PM · BOULDER, CO</p>
+            <p class="g-type__note">Dates, times, places and small labels, in capitals with extra spacing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Graphics -->
+      <section id="g-graphics" class="g-sec">
+        <p class="g-num">05</p>
+        <h2>Graphic elements</h2>
+        <div class="g-three">
+          <figure><div class="g-stars" aria-hidden="true"></div><figcaption><b>Starfield.</b> The background for screens and posters.</figcaption></figure>
+          <figure><img src="/src/assets/brand/ouro-record.jpg" alt="Black vinyl record with a red label reading Experience the collective rhythm" /><figcaption><b>The record.</b> Spins on the website and anchors posters.</figcaption></figure>
+          <figure><div class="g-glow" aria-hidden="true">OURO</div><figcaption><b>Neon glow.</b> A soft white glow on headlines over black.</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 06 In use -->
+      <section id="g-use" class="g-sec">
+        <p class="g-num">06</p>
+        <h2>In use</h2>
+        <div class="g-use">
+          <figure class="g-use__wide"><img src="/src/assets/websites/ouro-room.gif" alt="The Ouro Room website: a spinning record opening screen, then events, DJs and mixes on a starfield" loading="lazy" /><figcaption>Website</figcaption></figure>
+          <figure><img src="/src/assets/brand/ouro-valentines-2.jpg" alt="Valentine's Day with Ouro poster with the record logo in the corner" loading="lazy" /><figcaption>Event poster</figcaption></figure>
+          <figure><img src="/src/assets/projects/ouro-home.webp" alt="Ouro Room homepage with neon event cards" loading="lazy" /><figcaption>Events page</figcaption></figure>
+        </div>
+        <h3 class="g-h3">How it got here</h3>
+        <div class="g-two">
+          <figure><img src="/src/assets/ouro/ouro-vision-board.webp" alt="Mood board for Ouro with references, color swatches and wordmark tests" loading="lazy" /><figcaption>Mood board</figcaption></figure>
+          <figure><img src="/src/assets/ouro/ouro-logo-explorations.webp" alt="Logo explorations in pink, blue, yellow and green" loading="lazy" /><figcaption>Logo explorations</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 07 Files -->
+      <section id="g-files" class="g-sec">
+        <p class="g-num">07</p>
+        <h2>What's in your files</h2>
+        <ul class="g-files">
+          <li><b>Logos</b> in color, black and white, as PNG for screens, SVG for the web and PDF for printing</li>
+          <li><b>Colors</b> with codes for screens (HEX, RGB) and printing (CMYK)</li>
+          <li><b>Fonts</b> with links to download them, all free to use</li>
+          <li><b>Templates</b> for posts, stories and flyers you can edit in Canva</li>
+          <li><b>This guide</b> as a PDF to share with anyone who makes things for you</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="g-end">
+      <p>Want one for your business?</p>
+      <a class="resume-button" href="./services.html#book">Tell me what you need <span aria-hidden="true">✦</span></a>
+    </footer>
+    <script type="module" src="/src/brand-guide.js"></script>
+  </body>
+</html>

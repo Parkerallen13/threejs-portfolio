@@ -54,7 +54,10 @@ document.querySelector('[data-badge-fields]').innerHTML = site.intro.badge.field
 
 // ---------- Projects ----------
 
-// One grid of every project: UX first, then typography, each in the admin's order
+// A typeface project's font file: the one its type tester uses
+const typeFont = (project) => project.sections?.find((s) => s.type === 'typeTester')?.font
+
+// One grid of every project: UX first, then the rest (typography, object design), each in the admin's order
 const projectCard = (id, index) => {
   const project = PROJECTS[id]
   // `cover` is a homepage-only cover (a logo on a flat color); `image` is shared with the project page's hero
@@ -63,7 +66,7 @@ const projectCard = (id, index) => {
     : project.image
       ? `<img src="${project.image.src}" alt="${project.image.alt}" loading="lazy" decoding="async" />`
       : project.coverText
-        ? `<span class="project-card__cover-text">${project.coverText}</span>`
+        ? `<span class="project-card__cover-text"${typeFont(project) ? ` data-cover-font="${typeFont(project)}"` : ''}>${project.coverText}</span>`
         : `<span class="project-card__number" aria-hidden="true">${pad(index + 1)}</span>`
   // Unfinished projects get a tape strip across the cover. The label repeats so the tape runs edge to
   // edge; screen readers hear it once, from the link's label.
@@ -95,6 +98,13 @@ document.querySelector('[data-projects]').innerHTML = [
   ...PROJECT_ORDER.filter((id) => category(id) === 'ux'),
   ...PROJECT_ORDER.filter((id) => category(id) !== 'ux'),
 ].map(projectCard).join('')
+
+// A typeface project's cover text is set in that typeface. The heading font shows until it loads.
+document.querySelectorAll('[data-cover-font]').forEach((el) => {
+  new FontFace('PortfolioTypeface', `url(${el.dataset.coverFont})`).load()
+    .then((face) => { document.fonts.add(face); el.classList.add('project-card__cover-text--typeface') })
+    .catch(() => {})
+})
 
 // ---------- Experience ----------
 

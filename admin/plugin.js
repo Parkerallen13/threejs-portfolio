@@ -231,7 +231,7 @@ export function adminPlugin({ user, passwordHash } = {}) {
             title: body.title,
             kicker: body.kicker || 'Project',
             tone: ['teal', 'tomato', 'mustard'].includes(body.tone) ? body.tone : 'teal',
-            category: body.category === 'typography' ? 'typography' : 'ux',
+            category: ['typography', 'object'].includes(body.category) ? body.category : 'ux',
             tagline: body.tagline || '',
             tldr: body.tldr || 'Coming soon.',
             meta: [['Type', body.kicker || 'Project']],

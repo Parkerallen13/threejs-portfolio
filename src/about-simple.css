@@ -1,0 +1,22 @@
+/* MOCKUP: the short About page */
+.about { max-width: 920px; padding-top: clamp(80px, 10vw, 120px); padding-bottom: 80px; }
+.about__head { display: grid; grid-template-columns: minmax(160px, 240px) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+.about__photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+.about__head h1 { margin: 10px 0 16px; font-family: var(--font-heading); font-size: calc(clamp(2.4rem, 5vw, 3.6rem) * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); line-height: 1; }
+.about__facts { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.about__text { margin: clamp(32px, 5vw, 48px) 0; font-size: 1.05rem; line-height: 1.7; }
+.about__text p { max-width: 62ch; margin: 0 0 14px; }
+.about__resume { padding-top: 28px; border-top: 1px solid var(--line); }
+.about__resume-head { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.about__resume-head h2 { margin: 0; font-family: var(--font-heading); font-size: 1.6rem; font-weight: var(--heading-weight); }
+.about__pdf { display: block; width: 100%; height: min(1100px, 85vh); border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.about__contact { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 32px; }
+.about__contact .cross-link { margin-top: 0; }
+@media (max-width: 640px) {
+  .about__head { grid-template-columns: minmax(0, 1fr); }
+  .about__photo { max-width: 260px; }
+  .about__pdf { height: 70vh; }
+}
+.about__page { display: block; max-width: 760px; margin: 0 auto; }
+.about__page img { display: block; width: 100%; height: auto; border-radius: 4px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 12%), 0 12px 32px rgb(0 0 0 / 14%); }
+.about__page:hover img, .about__page:focus-visible img { box-shadow: 0 1px 2px rgb(0 0 0 / 14%), 0 16px 40px rgb(0 0 0 / 20%); }

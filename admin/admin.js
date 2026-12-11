@@ -202,7 +202,7 @@ const projectsPanel = (data) => `
             <span class="project-list__num">${pad(i + 1)}</span>
             <div class="project-list__name"><strong>${esc(project.title)}</strong><span>${esc(plain(project.kicker))}${project.draft ? ' · draft' : ''}</span></div>
             <select data-category aria-label="Section for ${esc(project.title)}">
-              ${[['ux', 'UX'], ['typography', 'Typography']].map(([value, label]) => `<option value="${value}"${(project.category ?? 'ux') === value ? ' selected' : ''}>${label}</option>`).join('')}
+              ${[['ux', 'UX'], ['typography', 'Typography'], ['object', 'Object design']].map(([value, label]) => `<option value="${value}"${(project.category ?? 'ux') === value ? ' selected' : ''}>${label}</option>`).join('')}
             </select>
             <label class="check"><input type="checkbox" data-sticker${project.sticker ? ' checked' : ''} /> Coming soon</label>
             <button type="button" class="eye${project.draft ? ' is-draft' : ''}" data-draft aria-pressed="${!project.draft}" title="${project.draft ? 'Draft: hidden from the site. Click to post.' : 'Posted: on the site. Click to make it a draft.'}">
@@ -228,7 +228,7 @@ const projectsPanel = (data) => `
         <label>One-line tagline <input name="tagline" placeholder="What it is, in a sentence" /></label>
         <label>TL;DR <textarea name="tldr" rows="3" placeholder="Two or three sentences for the top of the page"></textarea></label>
         <label>Section
-          <select name="category"><option value="ux">UX</option><option value="typography">Typography</option></select>
+          <select name="category"><option value="ux">UX</option><option value="typography">Typography</option><option value="object">Object design</option></select>
         </label>
         <label>Color
           <select name="tone">${TONES.map((tone) => `<option value="${tone}">${tone}</option>`).join('')}</select>

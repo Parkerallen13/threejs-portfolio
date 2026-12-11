@@ -45,6 +45,7 @@ export default defineConfig(({ command, mode }) => {
           main: resolve(root, 'index.html'),
           about: resolve(root, 'about.html'),
           services: resolve(root, 'services.html'),
+          'brand-guide': resolve(root, 'brand-guide.html'),
           404: resolve(root, '404.html'),
           ...Object.fromEntries(projects.map((p) => [p, resolve(root, `projects/${p}.html`)])),
         },

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="About Parker Allen, a Creative Technology and Design student at CU Boulder working in UI/UX design, UX research, graphic design, and front-end development." />
+    <meta name="description" content="About Parker Allen, a Creative Technology and Design student at CU Boulder working in graphic design, UI/UX design and front-end development." />
     <title>About — Parker Allen</title>
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
@@ -16,9 +16,44 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <!-- Rendered by project.js from the "about" entry in src/data/projects.json -->
-  <body data-project="about">
-    <div id="app"></div>
-    <script type="module" src="/src/project.js"></script>
+  <!-- MOCKUP: a short About page with the resume attached (replaces the long project-style page) -->
+  <body class="about-page">
+    <a class="rush-back" href="./" data-back>&larr; Back to portfolio</a>
+    <button type="button" class="lamp-toggle" data-mode-toggle aria-label="Switch to light mode" title="Switch to light mode"></button>
+    <div class="backdrop" aria-hidden="true" data-backdrop></div>
+    <main id="content" class="about">
+      <section class="about__head">
+        <img class="about__photo" src="/src/assets/about/parker-portrait.jpg" alt="Parker Allen leaning in the doorway of a green glass conservatory, in a black top and white skirt" />
+        <div>
+          <p class="eyebrow">About me</p>
+          <h1>Parker Allen</h1>
+          <ul class="about__facts">
+            <li>B.S. Creative Technology and Design, CU Boulder (ATLAS Institute)</li>
+            <li>Certificate in User Experience Design</li>
+            <li>Graduating May 2027</li>
+            <li>Boulder, Colorado</li>
+          </ul>
+        </div>
+      </section>
+      <section class="about__text">
+        <p>I design and build apps, brands and marketing that people enjoy using. Years of working in restaurants and cafés taught me to notice what people need. Outside of school, I help run Ouro Room, a collective for local artists.</p>
+        <p><b>What I do:</b> brand identity, graphic design, UX research, Figma prototyping and front-end development.</p>
+      </section>
+      <section class="about__resume" aria-labelledby="resume-title">
+        <div class="about__resume-head">
+          <h2 id="resume-title">My resume</h2>
+          <a class="resume-button" href="documents/parker-allen-resume.pdf" download>Download PDF <span aria-hidden="true">✦</span></a>
+        </div>
+        <a class="about__page" href="documents/parker-allen-resume.pdf" target="_blank" rel="noopener">
+          <img src="/src/assets/about/parker-allen-resume.png" width="1700" height="2200" alt="Parker Allen's resume: education, projects, work experience, leadership and skills" />
+        </a>
+      </section>
+      <section class="about__contact">
+        <a class="cross-link" data-email-link></a>
+        <a class="cross-link" data-linkedin target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="pill-link pill-link--instagram" data-instagram target="_blank" rel="noopener noreferrer"></a>
+      </section>
+    </main>
+    <script type="module" src="/src/about-simple.js"></script>
   </body>
 </html>
