@@ -14,3 +14,6 @@ document.querySelector('[data-swatches]').innerHTML = COLORS.map(([name, hex, us
     <span class="g-swatch__chip"></span>
     <b>${name}</b><span>${hex}</span><span>RGB ${rgb(hex)}</span><span class="g-swatch__use">${use}</span>
   </li>`).join('')
+
+// The small "Admin" link and edit bar, dev server only (left out of the build)
+if (import.meta.env.DEV) import('./edit.js').then(({ initEditMode }) => initEditMode())

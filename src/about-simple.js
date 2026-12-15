@@ -30,3 +30,6 @@ initThemeToggle($('[data-mode-toggle]'))
 initBackdrop($('[data-backdrop]'), cutouts, site.backdrop)
 initReveal()
 initAura()
+
+// The small "Admin" link and edit bar, dev server only (left out of the build)
+if (import.meta.env.DEV) import('./edit.js').then(({ initEditMode }) => initEditMode())
